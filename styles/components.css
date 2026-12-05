@@ -391,7 +391,7 @@ body {
   line-height: var(--type-body-line-height);
   color: var(--color-text);
   background: var(--color-bg);
-  border: 1px solid var(--color-neutral-700);   /* #707070, 4.95:1 on white (WCAG 1.4.11) */
+  border: 1px solid var(--color-control-edge);   /* #8A8A8A (WCAG 1.4.11) */
   border-radius: var(--radius-frame);
   -webkit-appearance: none;
   appearance: none;
@@ -411,7 +411,7 @@ body {
   line-height: var(--type-ui-16-line-height);
   color: var(--color-text);
   padding: 12px 16px;
-  border: 1px solid var(--color-neutral-700);   /* #707070 (WCAG 1.4.11) */
+  border: 1px solid var(--color-control-edge);   /* #8A8A8A (WCAG 1.4.11) */
   border-radius: var(--radius-frame);
   background: var(--color-bg);
 }
@@ -525,7 +525,7 @@ body {
   width: 100%;
   padding: var(--space-3);
   background: transparent;
-  border: 1px solid var(--color-neutral-700);   /* #707070 (WCAG 1.4.11) */
+  border: 1px solid var(--color-control-edge);   /* #8A8A8A (WCAG 1.4.11) */
   border-radius: var(--radius-frame);
   font-family: var(--type-body-family);
   font-weight: var(--type-body-weight);
@@ -564,7 +564,7 @@ body {
   width: 24px;
   height: 24px;
   margin-inline-end: var(--space-1);
-  background-color: var(--color-neutral-700);   /* #707070 */
+  background-color: var(--color-control-edge);   /* #8A8A8A */
   margin-block-start: 1.5px;                    /* centres the 24px icon on the first 27px line when a label wraps */
   -webkit-mask: var(--icon-radio-off) center / contain no-repeat;
           mask: var(--icon-radio-off) center / contain no-repeat;
@@ -726,7 +726,7 @@ body {
   content: "";
   position: absolute;
   inset: 0;
-  background-color: var(--color-neutral-700);   /* #707070, same as the radio ring */
+  background-color: var(--color-control-edge);   /* #8A8A8A, same as the radio ring */
   -webkit-mask: var(--icon-check-off) center/contain no-repeat;
           mask: var(--icon-check-off) center/contain no-repeat;
   transition: background-color 120ms var(--ease-out);
@@ -1287,7 +1287,7 @@ body {
   padding: 14px 16px;
   background: var(--color-bg);
   color: var(--color-text);
-  border: 1px solid var(--color-neutral-700);   /* #707070 (WCAG 1.4.11) */
+  border: 1px solid var(--color-control-edge);   /* #8A8A8A (WCAG 1.4.11) */
   border-radius: var(--radius-frame);
   /* Fields (input + dropdown) use Body/Regular. */
   font-family: var(--type-body-family);

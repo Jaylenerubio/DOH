@@ -26,7 +26,7 @@
 }
 
 /* Checkbox on an off-white tile (behaviour lives in components.css/.checkbox). No edge: the
-   #707070 box is the control (WCAG 1.4.11). Checked: light tint, and the box fills.
+   #8A8A8A box is the control (WCAG 1.4.11). Checked: light tint, and the box fills.
    Tiles hug their content: 24px padding around the label, no fixed height. */
 .tsu-tile {
   padding: var(--space-3);
