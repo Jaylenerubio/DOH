@@ -2229,3 +2229,44 @@ bdi { white-space: nowrap; }   /* brand names and addresses stay in one piece in
    retired home.html / index.html (the language picker lives on the landing page). Hide it from first paint so it
    never flashes before the script runs (seen on My profile). */
 .site-nav .site-nav__translate { display: none; }
+
+
+/* =========================================================================
+   Windows High Contrast / forced colors (WCAG 1.4.1, 1.4.11)
+   The radio and checkbox icons are CSS masks painted with a background colour, and the
+   system recolours backgrounds, so they would vanish. Opt the icons out and draw them in
+   system colours; give tiles, buttons, step numbers and the progress bar real edges and
+   fills. Nothing here applies outside forced-colors mode.
+   ========================================================================= */
+@media (forced-colors: active) {
+  .choice-card::before,
+  .checkbox__box::before {
+    forced-color-adjust: none;
+    background-color: CanvasText;
+  }
+  .choice-card[aria-checked="true"]::before,
+  .checkbox__input:checked + .checkbox__box::before {
+    background-color: Highlight;
+  }
+  .choice-card[aria-checked="true"],
+  .tsu-tile:has(.checkbox__input:checked),
+  .program-tile:has(.checkbox__input:checked),
+  .consent-card:has(.checkbox__input:checked) {
+    outline: 3px solid Highlight;
+    outline-offset: -3px;
+  }
+  .tsu-tile,
+  .program-tile,
+  .consent-card,
+  .nstep,
+  .df-note { border: 1px solid CanvasText; }
+  .nstep__num { border: 2px solid CanvasText; }
+  .btn { border: 2px solid ButtonText; }
+  .progress__seg { border-color: CanvasText; }
+  .progress__seg.is-complete,
+  .progress__seg.is-active {
+    forced-color-adjust: none;
+    background-color: Highlight;
+    border-color: Highlight;
+  }
+}
