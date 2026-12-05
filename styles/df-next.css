@@ -63,7 +63,7 @@
   font-family: var(--type-ui-16-family);
   font-size: var(--type-ui-16-size);
   line-height: var(--type-ui-16-line-height);
-  color: var(--color-text);
+  color: var(--color-text-secondary);              /* grey #565656, same as the step 2 note */
 }
 .nstep__list {
   margin: var(--space-1) 0 0;                       /* 8px below "You'll need:" */
@@ -72,10 +72,10 @@
   font-family: var(--type-ui-16-family);
   font-size: var(--type-ui-16-size);
   line-height: var(--type-ui-16-line-height);
-  color: var(--color-text);
+  color: var(--color-text-secondary);
 }
 .nstep__list li { margin-top: 2px; }
-.nstep__list li::marker { color: var(--color-text); }   /* filled black bullets */
+.nstep__list li::marker { color: var(--color-text-secondary); }   /* filled grey bullets */
 
 /* "Important note" callout — light accent tint, brand-blue label. */
 .df-note {
