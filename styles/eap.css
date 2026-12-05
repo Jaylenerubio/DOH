@@ -30,7 +30,7 @@
 .program-tile {
   padding: 13.5px var(--space-2);
   background: var(--color-bg);
-  border: 1px solid var(--color-neutral-300);
+  border: 1px solid var(--color-neutral-700);   /* #707070 (WCAG 1.4.11) */
   border-radius: var(--radius-frame);
   transition: background-color 120ms var(--ease-out), border-color 120ms var(--ease-out), box-shadow 120ms var(--ease-out);
 }
