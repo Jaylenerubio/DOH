@@ -570,7 +570,7 @@ body {
           mask: var(--icon-radio-off) center / contain no-repeat;
 }
 .choice-card[aria-checked="true"]::before {
-  background-color: var(--color-brand);         /* #225E7C */
+  background-color: var(--color-accent);        /* #5D87A1, same as the checkbox */
   -webkit-mask-image: var(--icon-radio-on);
           mask-image: var(--icon-radio-on);
 }
