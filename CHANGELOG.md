@@ -11,6 +11,7 @@ One entry per drop. Newest first. Dates are the day the drop was tagged.
 - **Create an account (3.3.7):** "Not you? Create an account" and Back on Welcome back keep what was typed on the contact page and clear only the phone number.
 - **Auto-advance screens (2.2.1):** after Welcome back and the sign-up welcome, focus moves to the dashboard's main heading so a screen reader announces it. The sign-up welcome title is now in a status region like Welcome back.
 - **Back to dashboard:** hand-off pages with no partner action (Health insurance, SNAP, Anti-eviction, and the not-eligible pages) now show the top-left arrow link like the others, and their pinned footer is removed.
+- **Checkboxes:** unchecked boxes are `#707070` (checked stay `#225E7C`). Multi-select option tiles (Anti-eviction situations, Energy discounts program list) now match the single-select cards: white, 1px edge, 12px corners, and a tint plus accent edge when checked. The Privacy "I agree" tile is unchanged.
 
 ## v1.4.2 Landing page and mobile QA — 2026-11-13
 

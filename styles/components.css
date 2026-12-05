@@ -718,7 +718,7 @@ body {
   flex: 0 0 auto;
   width: 24px;
   height: 24px;
-  border: 2px solid var(--color-brand);
+  border: 2px solid var(--color-neutral-700);   /* #707070, same as the radio ring */
   border-radius: 6px;
   background: transparent;               /* unchecked box matches its container */
   display: flex;
@@ -732,7 +732,7 @@ body {
   color: #ffffff;
   visibility: hidden;
 }
-.checkbox__input:checked + .checkbox__box { background: var(--color-brand); }
+.checkbox__input:checked + .checkbox__box { background: var(--color-brand); border-color: var(--color-brand); }
 .checkbox__input:checked + .checkbox__box .checkbox__check { visibility: visible; }
 .checkbox__input:focus-visible + .checkbox__box {
   outline: var(--focus-ring);

@@ -25,13 +25,22 @@
   margin-top: var(--space-3);                 /* 24px below the description */
 }
 
-/* Checkbox on an off-white tile (behaviour lives in components.css/.checkbox).
-   Tiles hug their content: 24px padding around the label, no fixed height. */
+/* Checkbox option tile (behaviour lives in components.css/.checkbox). Same card as the
+   single-select choice cards: white, 1px edge, 12px corners; checked = tint + accent edge.
+   Tiles hug their content (13.5px + 27px line = 56px min). */
 .tsu-tile {
-  padding: var(--space-3);
-  background: var(--color-pillar-card);
-  border-radius: 24px;                        /* off-white cards use 24px corners */
+  padding: 13.5px var(--space-2);
+  background: var(--color-bg);
+  border: 1px solid var(--color-neutral-300);
+  border-radius: var(--radius-frame);
+  transition: background-color 120ms var(--ease-out), border-color 120ms var(--ease-out), box-shadow 120ms var(--ease-out);
 }
+.tsu-tile:has(.checkbox__input:checked) {
+  border-color: var(--color-accent);
+  box-shadow: inset 0 0 0 1px var(--color-accent);
+  background: var(--color-accent-fill);
+}
+.tsu-tile .checkbox__box { margin-top: 1.5px; }   /* centres the 24px box on the first 27px line */
 .tsu-tile .checkbox__label {
   font-family: var(--type-body-family);
   font-weight: var(--type-body-weight);
