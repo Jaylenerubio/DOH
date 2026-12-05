@@ -66,6 +66,7 @@
   --color-brand: #225E7C;            /* base brand — active progressive buttons */
   --color-brand-disabled: rgba(34, 94, 124, 0.3); /* brand @ 30% (disabled) */
   --color-accent: #5D87A1;           /* progress bar/step indicators, select border */
+  --color-step-fill: #4A7A96;        /* numbered step circles: white number 4.65:1 (WCAG 1.4.3); softer than brand */
   --color-accent-fill: rgba(93, 135, 161, 0.1);   /* accent @ 10% — select-state bg */
 
   /* ---- Color: text ---------------------------------------------------- */
