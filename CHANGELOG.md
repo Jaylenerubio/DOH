@@ -10,6 +10,7 @@ One entry per drop. Newest first. Dates are the day the drop was tagged.
 - **Chosen answer (1.4.1):** every single-select card (Yes / No, what do you need, time of day) shows a Material Symbols Rounded radio (weight 400, no fill): an empty ring when unchosen (`#707070`), a filled one when chosen (`#225E7C`). This replaces the audit's suggested tick, because the choice is single-select.
 - **Create an account (3.3.7):** "Not you? Create an account" and Back on Welcome back keep what was typed on the contact page and clear only the phone number.
 - **Auto-advance screens (2.2.1):** after Welcome back and the sign-up welcome, focus moves to the dashboard's main heading so a screen reader announces it. The sign-up welcome title is now in a status region like Welcome back.
+- **Back to dashboard:** hand-off pages with no partner action (Health insurance, SNAP, Anti-eviction, and the not-eligible pages) now show the top-left arrow link like the others, and their pinned footer is removed.
 
 ## v1.4.2 Landing page and mobile QA — 2026-11-13
 

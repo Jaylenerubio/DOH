@@ -92,8 +92,13 @@ window.Pillars = (function () {
         btn.innerHTML = app.label + '<span class="sr-only"> (opens in new tab)</span>';
         btn.addEventListener('click', function () { var u = applyUrl(currentKey); if (u.charAt(0) !== '#') window.open(u, '_blank', 'noopener'); });
       } else {
+        /* No partner action on this page: "Back to dashboard" is the top-left link like every
+           other hand-off, and the pinned footer (which would hold only that button) is dropped. */
         btn.textContent = 'Back to dashboard';
         btn.addEventListener('click', function () { window.location.href = 'dashboard.html'; });
+        addBackLink();
+        var foot = btn.closest('.step__footer');
+        if (foot) foot.hidden = true;
       }
     }
     /* "Back to dashboard" sits above the title (the same link the dashboard view uses) so the footer
