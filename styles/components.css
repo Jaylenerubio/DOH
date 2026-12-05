@@ -391,7 +391,7 @@ body {
   line-height: var(--type-body-line-height);
   color: var(--color-text);
   background: var(--color-bg);
-  border: 1px solid var(--color-neutral-300);
+  border: 1px solid var(--color-neutral-700);   /* #707070, 4.95:1 on white (WCAG 1.4.11) */
   border-radius: var(--radius-frame);
   -webkit-appearance: none;
   appearance: none;
@@ -411,7 +411,7 @@ body {
   line-height: var(--type-ui-16-line-height);
   color: var(--color-text);
   padding: 12px 16px;
-  border: 1px solid var(--color-neutral-300);
+  border: 1px solid var(--color-neutral-700);   /* #707070 (WCAG 1.4.11) */
   border-radius: var(--radius-frame);
   background: var(--color-bg);
 }
@@ -552,6 +552,31 @@ body {
   border-color: var(--color-accent);
   box-shadow: inset 0 0 0 1px var(--color-accent);
   background: var(--color-accent-fill);       /* accent @ 10% */
+}
+/* Radio indicator: every choice card is single-select (role="radio"), so each
+   shows an empty ring when unchosen and a filled one when chosen. Selection no
+   longer rests on colour and a 1px thicker edge alone (WCAG 1.4.1).
+   Icons: Material Symbols Rounded, weight 400, fill 0 (radio_button_unchecked /
+   radio_button_checked), drawn as a mask so the colour comes from the tokens. */
+.choice-card::before {
+  content: "";
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  margin-inline-end: var(--space-1);
+  background-color: var(--color-neutral-700);   /* #707070 */
+  margin-block-start: 1.5px;                    /* centres the 24px icon on the first 27px line when a label wraps */
+  -webkit-mask: var(--icon-radio-off) center / contain no-repeat;
+          mask: var(--icon-radio-off) center / contain no-repeat;
+}
+.choice-card[aria-checked="true"]::before {
+  background-color: var(--color-brand);         /* #225E7C */
+  -webkit-mask-image: var(--icon-radio-on);
+          mask-image: var(--icon-radio-on);
+}
+:root {
+  --icon-radio-off: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M480-80q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Z'/%3E%3C/svg%3E");
+  --icon-radio-on: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M480-280q83 0 141.5-58.5T680-480q0-83-58.5-141.5T480-680q-83 0-141.5 58.5T280-480q0 83 58.5 141.5T480-280Zm0 200q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Z'/%3E%3C/svg%3E");
 }
 
 
@@ -1255,7 +1280,7 @@ body {
   padding: 14px 16px;
   background: var(--color-bg);
   color: var(--color-text);
-  border: 1px solid var(--color-neutral-300);
+  border: 1px solid var(--color-neutral-700);   /* #707070 (WCAG 1.4.11) */
   border-radius: var(--radius-frame);
   /* Fields (input + dropdown) use Body/Regular. */
   font-family: var(--type-body-family);

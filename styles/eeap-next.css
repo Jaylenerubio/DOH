@@ -32,7 +32,7 @@
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background: var(--color-accent);
+  background: var(--color-brand);              /* #225E7C: white number 7.09:1 (was #5D87A1, 3.86:1) */
   color: #ffffff;
   display: flex;
   align-items: center;

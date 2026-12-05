@@ -1,7 +1,7 @@
 /* Welcome back (de-duplication). The phone entered on contact.html matches an
    existing record, so a code opens it. Same code behavior as verify.js.
-   "Not you? Create an account" and Back return to contact.html with the form
-   cleared; nyc.dedupSeen then blocks the same number (contact.js shows an
+   "Not you? Create an account" and Back return to contact.html with what they
+   typed kept and only the phone number cleared; nyc.dedupSeen then blocks the same number (contact.js shows an
    inline error). */
 (function () {
   'use strict';
@@ -51,7 +51,8 @@
     if (sendFails()) { A11y.stepError(err, 'Code didn\u2019t send. Check your number or try again.'); resend.hidden = false; wait.hidden = true; } else startCooldown();
     alt.addEventListener('click', function () { via = via === 'text' ? 'email' : 'text'; render(); sent(); });
     code.focus();
-    function startOver() { try { sessionStorage.setItem('nyc.dedupSeen', '1'); sessionStorage.removeItem('nyc.contact'); } catch (e) {} }
+    /* Keep what they typed; clear only the phone number (it's the one that matched). */
+    function startOver() { try { sessionStorage.setItem('nyc.dedupSeen', '1'); var k = JSON.parse(sessionStorage.getItem('nyc.contact') || '{}'); k.phone = ''; sessionStorage.setItem('nyc.contact', JSON.stringify(k)); } catch (e) {} }
     try { sessionStorage.setItem('nyc.dedupSeen', '1'); } catch (e) {}
     document.getElementById('notMe').addEventListener('click', startOver);
     code.addEventListener('input', function () { code.value = code.value.replace(/\D/g, '').slice(0, 6); A11y.clearStepError(err); });

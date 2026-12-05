@@ -118,3 +118,26 @@
   /* Restored from the back/forward cache: re-read state (a flow may have been backed out of). */
   window.addEventListener('pageshow', function (e) { if (e.persisted) location.reload(); });
 })();
+
+/* Arriving from an auto-advancing screen (Welcome back, Profile created): no
+   click moved focus here, so a screen reader would stay silent. Move focus to
+   the page's main heading so it is announced. The flag is set by
+   scripts/interstitial.js. The translation gate can hide the page for a moment
+   and a hidden heading can't take focus, so retry briefly. */
+(function () {
+  'use strict';
+  var pending = false;
+  try { pending = sessionStorage.getItem('nyc.focusTitle') === '1'; sessionStorage.removeItem('nyc.focusTitle'); } catch (e) {}
+  if (!pending) return;
+  var tries = 0;
+  function focusTitle() {
+    var h = document.querySelector('main h1');
+    if (h) {
+      if (!h.hasAttribute('tabindex')) h.setAttribute('tabindex', '-1');
+      h.focus({ preventScroll: true });
+      if (document.activeElement === h) return;
+    }
+    if (++tries < 30) setTimeout(focusTitle, 100);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', focusTitle); else focusTitle();
+})();

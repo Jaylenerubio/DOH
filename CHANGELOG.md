@@ -2,6 +2,15 @@
 
 One entry per drop. Newest first. Dates are the day the drop was tagged.
 
+## Unreleased: WCAG 2.2 AA audit fixes (Dec 3 audit of v1.4.2)
+
+- **Field borders (1.4.11):** text fields, dropdowns and the language/state/city pickers use `#707070` (4.95:1 on white) instead of `#DDDDDD` (1.36:1). Checked on 10 pages (sign-up, sign in, code entry, hospital bills, review).
+- **Step numbers (1.4.3):** the numbered circles on the hand-off pages (Hospital bills, Tax credits, SNAP, Energy discounts) are `#225E7C` with a white number (7.09:1; was `#5D87A1`, 3.86:1).
+- **Skip link (2.4.1):** "Skip to main content" is the first tab stop on 40 pages and jumps to `#main`. Not on the two auto-advance screens or the redirect pages. English only for now (not in the translation strings).
+- **Chosen answer (1.4.1):** every single-select card (Yes / No, what do you need, time of day) shows a Material Symbols Rounded radio (weight 400, no fill): an empty ring when unchosen (`#707070`), a filled one when chosen (`#225E7C`). This replaces the audit's suggested tick, because the choice is single-select.
+- **Create an account (3.3.7):** "Not you? Create an account" and Back on Welcome back keep what was typed on the contact page and clear only the phone number.
+- **Auto-advance screens (2.2.1):** after Welcome back and the sign-up welcome, focus moves to the dashboard's main heading so a screen reader announces it. The sign-up welcome title is now in a status region like Welcome back.
+
 ## v1.4.2 Landing page and mobile QA — 2026-11-13
 
 Not part of the v1.4.1 tag.

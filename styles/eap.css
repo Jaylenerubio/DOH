@@ -14,7 +14,7 @@
 .qgroup__hint { color: var(--color-text-secondary); font-size: inherit; }
 /* Stacked full-width single-select cards, left-aligned label. */
 .qgroup__list { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; }
-.qgroup__list .choice-card { min-height: 56px; padding: var(--space-2); justify-content: flex-start; text-align: start; }
+.qgroup__list .choice-card { min-height: 56px; padding: 13.5px var(--space-2); align-items: flex-start; justify-content: flex-start; text-align: start; }
 /* Two-up row (Yes / No, Morning / Evening). */
 .qgroup__row { display: flex; flex-wrap: wrap; gap: var(--space-1); margin-top: 12px; }
 .qgroup__row .choice-card { flex: 1 1 0; width: auto; min-width: max-content; max-width: 100%; white-space: nowrap; min-height: 56px; padding: var(--space-1) var(--space-2); }  /* one line per label; chips share the row at equal widths (all screen sizes) and drop to the next row only when a label would not fit */
