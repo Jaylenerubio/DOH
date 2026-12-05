@@ -331,7 +331,8 @@
         a “Welcome back” code screen when a number already has an account, a Menu-only header inside the tool,
         preferred language on the review page and in My profile, and a restyled SNAP hand-off. See
         <a href="#changes">What changed</a> at the end.</p>
-      <p class="verdict" style="margin-top:12px"><b>Updated Nov&nbsp;12,&nbsp;2026 (v1.4.1) —</b> content and translation release: new SNAP, energy-discount and tax-credit screens, “Back to dashboard” on every hand-off, one-line chip rows, a larger header logo, and placeholder translations in six languages. The axe-core scan below was run on v1.4 (Nov&nbsp;6) and has not been re-run for v1.4.1.</p>
+      <p class="verdict" style="margin-top:12px"><b>Updated Nov&nbsp;12,&nbsp;2026 (v1.4.1) —</b> content and translation release: new SNAP, energy-discount and tax-credit screens, “Back to dashboard” on every hand-off, one-line chip rows, a larger header logo, and placeholder translations in six languages. The Nov&nbsp;6 axe-core scan was re-run on Dec&nbsp;5 (see <a href="#scan">Automated verification</a>).</p>
+      <p class="verdict" style="margin-top:12px"><b>Updated Dec&nbsp;5,&nbsp;2026 (v1.4.2 audit fixes) —</b> responds to the Dec&nbsp;3 WCAG 2.2 AA audit: stronger edges on form controls and cards, a radio or checkbox icon on every choice, a skip link, softer-but-compliant selected states, and support for Windows High Contrast. axe-core was re-run on all 43 pages at phone and desktop widths with 0 violations; the interaction states were not re-run. See <a href="#changes">What changed</a>.</p>
 
       <div class="badges">
         <span class="badge"><span class="tick" aria-hidden="true">✓</span> <b>WCAG&nbsp;2.0&nbsp;AA</b> <span>Section&nbsp;508 floor</span></span>
@@ -482,7 +483,7 @@
           </tr>
           <tr>
             <th scope="row">Handoff pages &amp; “View details”</th>
-            <td><span class="mk">end of screening: primary “Start your application” (partner programs) or “Back to dashboard”; “Start / Finish your application” opens the partner site in a new tab and carries sr-only “(opens in new tab)”</span><span class="mk">from the dashboard: “Back to dashboard” link above the <code>&lt;h1&gt;</code>; after applying, step 1 of the list is marked done with a check icon and sr-only “Done:”; referral programs show a dated sentence and no footer</span><span class="note">Hospital bills “No” on the first question lands on “Need to resolve a medical bill?” — same template as the other not-eligible pages (external link with sr-only new-tab hint, label above a copy field). CHW “Open client record” is hidden in the self channel</span></td>
+            <td><span class="mk">end of screening: primary “Start your application” (partner programs); pages with no partner action have only the top-left “Back to dashboard” link and no footer; “Start / Finish your application” opens the partner site in a new tab and carries sr-only “(opens in new tab)”</span><span class="mk">from the dashboard: “Back to dashboard” link above the <code>&lt;h1&gt;</code>; after applying, step 1 of the list is marked done with a check icon and sr-only “Done:”; referral programs show a dated sentence and no footer</span><span class="note">Hospital bills “No” on the first question lands on “Need to resolve a medical bill?” — same template as the other not-eligible pages (external link with sr-only new-tab hint, label above a copy field). CHW “Open client record” is hidden in the self channel</span></td>
             <td><div class="sc"><b>1.3.1</b><b>2.4.4</b><b>2.4.6</b><b>3.2.5</b></div></td>
           </tr>
         </tbody>
@@ -493,7 +494,7 @@
     <div class="grid2">
       <div class="card"><h3>Landmarks &amp; headings</h3><p>Every page exposes a <code>banner</code> header, a <code>&lt;main id="main"&gt;</code> region and (where present) a labelled Progress region; section titles are <code>&lt;h2&gt;</code>s and every question group is a <code>&lt;fieldset&gt;</code>/<code>&lt;legend&gt;</code>, giving a navigable outline. axe reports no content outside a landmark.</p><div class="sc"><b>1.3.1</b><b>2.4.1</b></div></div>
       <div class="card"><h3>Status messages</h3><p>A shared polite live region (<code>A11y.announce()</code>) voices state changes with no focus move — “Copied”, the record-check outcome, a language choice, the next program being started.</p><div class="sc"><b>4.1.3</b></div></div>
-      <div class="card"><h3>State not by colour alone</h3><p>Selected chips change border <em>and</em> weight; dashboard status is a text chip plus a dated sentence; the current language is tinted <em>and</em> checked; a completed handoff step is checked <em>and</em> reworded.</p><div class="sc"><b>1.3.1</b><b>1.4.1</b></div></div>
+      <div class="card"><h3>State not by colour alone</h3><p>A chosen card shows a filled radio, a 2px accent border <em>and</em> a tint; a checked tile shows a checked box, the same border <em>and</em> tint; progress segments are filled <em>or</em> hollow; dashboard status is a text chip plus a dated sentence; the current language is tinted <em>and</em> checked; a completed handoff step is checked <em>and</em> reworded.</p><div class="sc"><b>1.3.1</b><b>1.4.1</b></div></div>
       <div class="card"><h3>Focus management</h3><p>Validation errors move focus to the offending control; Edit moves focus to the first editable field; opening a header panel moves focus into it and closing returns it to the button; the searchable combobox keeps focus in its input while the list is open.</p><div class="sc"><b>2.4.3</b></div></div>
     </div>
   </section>
@@ -537,6 +538,7 @@
       <code>#939393</code> (which failed at ~3:1) to <code>#767676</code> so the two-tone titles meet
       <span class="u">1.4.3 Contrast (Minimum)</span> exactly. Dashboard card descriptions and status
       lines use <code>#565656</code> at 18px. Error text is #CF2A46 at regular weight (5.2:1 on white, 4.9:1 on the #FAF8F5 card colour); links are #225E7C (7.1:1 on white, 6.5:1 on the #F5F5F5 secondary background). Only two font weights are used (400 / 600); no bold.</p>
+    <p class="sec-intro">Non-text contrast (1.4.11), updated Dec&nbsp;5: the edge of an unselected control is <code>#8A8A8A</code> (3.45:1 on white, 3.26:1 on the off-white tile, 3.09:1 on the checked tint); the selected accent <code>#5D87A1</code> is 3.86:1 on white and 3.46:1 on the checked tint; the progress bar is an accent fill against a <code>#8A8A8A</code> outline. The numbered step circles are <code>#4A7A96</code> with a white number (4.65:1, 1.4.3).</p>
   </section>
 
   <!-- 3 · Always-enabled Continue ------------------------------------------ -->
@@ -581,6 +583,7 @@
       <div class="card"><h3>Reduced motion</h3><p><code>prefers-reduced-motion</code> removes the interstitial fades, the hamburger/translate icon morph and panel slide, slows the spinner, and disables card press scaling. All nav motion is 0.3s on one easing curve; nothing flashes.</p><div class="sc"><b>2.3.3</b></div></div>
       <div class="card"><h3>Target sizes</h3><p>Buttons and chips are ≥54px tall; stepper ± 56px; header Menu / nav links, “Back to dashboard” and every support-email link 44px; language rows 44px; pill remove 44×44. Between 24px and 44px: the Copy and Call buttons (80×39) and the stacked logo (65×30). In-sentence links (for example the partner links on the SNAP and tax-credit pages) are 20–24px tall and fall under the WCAG 2.5.8 inline exception.</p><div class="sc"><b>2.5.8</b></div></div>
       <div class="card"><h3>Reflow &amp; resize</h3><p>Chips share a row at equal widths and wrap when a label would truncate; the dashboard goes from one column to two at 768px; header panels are full-screen at every width; no horizontal scroll at 320px.</p><div class="sc"><b>1.4.4</b><b>1.4.10</b></div></div>
+      <div class="card"><h3>Windows High Contrast</h3><p>In forced-colors mode the radio and checkbox icons, selected cards and tiles, progress fills, step numbers and buttons are drawn in system colours (<code>CanvasText</code>, <code>Highlight</code>, <code>ButtonText</code>) with real edges. Added Dec&nbsp;5 after emulation showed the icons disappearing; no change outside that mode.</p><div class="sc"><b>1.4.1</b><b>1.4.11</b></div></div>
       <div class="card"><h3>Names match visible text</h3><p>Buttons whose visible label changes (Copy → Copied, Menu → Close, English → Close, Edit → Done, Start → Finish your application) keep the accessible name in sync because the visible text is the name.</p><div class="sc"><b>2.5.3</b></div></div>
       <div class="card"><h3>Identity is never shown in full</h3><p>Sign-in and returning screens show only the last four digits of a phone or the last two letters of an email plus the domain. Not a WCAG criterion, but it keeps screen-reader output from reading a full identifier aloud in public.</p><div class="sc"><b>—</b></div></div>
       <div class="card"><h3>Timing</h3><p>Interstitials auto-advance after ~1.5s but carry no interaction. The code “expires in 5 minutes” wording is copy only; the prototype enforces a 0:30 resend wait (shown as text) and a one-hour lockout after five wrong codes (stated on the lockout page). The vendor must enforce both on the server.</p><div class="sc"><b>2.2.1</b></div></div>
@@ -601,7 +604,7 @@
           <li><b>1.3.1</b> Info &amp; relationships <span class="st"><span class="pill ok">Built</span></span></li>
           <li><b>1.4.3</b> Contrast (minimum) <span class="st"><span class="pill ok">Built</span></span></li>
           <li><b>2.1.2</b> No keyboard trap <span class="st"><span class="pill ok">Built</span></span></li>
-          <li><b>2.4.1</b> Bypass blocks <span class="st"><span class="pill partial">Partial</span></span></li>
+          <li><b>2.4.1</b> Bypass blocks <span class="st"><span class="pill ok">Built</span></span></li>
           <li><b>2.4.3</b> Focus order <span class="st"><span class="pill ok">Built</span></span></li>
           <li><b>2.4.4</b> Link purpose <span class="st"><span class="pill ok">Built</span></span></li>
           <li><b>2.4.7</b> Focus visible <span class="st"><span class="pill ok">Built</span></span></li>
@@ -628,7 +631,7 @@
           <li><b>2.4.11</b> Focus not obscured <span class="st"><span class="pill ok">Built</span></span></li>
           <li><b>2.5.8</b> Target size (minimum) <span class="st"><span class="pill ok">Built</span></span></li>
           <li><b>3.2.6</b> Consistent help <span class="st"><span class="pill partial">Partial</span></span></li>
-          <li><b>3.3.7</b> Redundant entry <span class="st"><span class="pill partial">Partial</span></span></li>
+          <li><b>3.3.7</b> Redundant entry <span class="st"><span class="pill ok">Built</span></span></li>
           <li><b>3.3.8</b> Accessible authentication <span class="st"><span class="pill ok">Built</span></span></li>
         </ul>
       </div>
@@ -652,6 +655,10 @@
       <div class="card"><h3>Result</h3><p><b>0 violations</b> across 95 checks: 41 pages and 6 interaction states at both widths, plus the Menu panel at phone width. The prototype’s own report page is excluded.</p></div>
       <div class="card"><h3>Fixed during this scan</h3><p>The visually hidden “Finish editing to submit” hint sat outside any landmark (axe <em>region</em>); it now lives inside <code>&lt;main&gt;</code> · the 44px rule for support-email links was in a stylesheet the dashboard and profile pages did not load, leaving those links 20–24px; it now lives in the shared stylesheet.</p></div>
     </div>
+    <div class="grid2">
+      <div class="card"><h3>Re-run Dec&nbsp;5, 2026</h3><p><b>0 violations</b> with axe-core 4.14.1 (same rule set) on 43 pages at 390×844 and 1280×800, one choice and one checkbox selected on each page. The seven interaction states above were not re-run. Also checked: Windows High Contrast emulation, a 320px reflow sweep of every page, a 24px target-size sweep of eight key pages, token contrast ratios, and arrow-key use of the radio cards.</p></div>
+      <div class="card"><h3>Fixed after the re-run</h3><p>In forced-colors mode the radio and checkbox icons, selected states, progress fills and button edges disappeared; they are now drawn in system colours · the Yes / No / Not sure row on the insurance question overflowed by 2px at 320px; it now wraps.</p></div>
+    </div>
     <p class="sec-intro" style="margin-top:18px">An automated scan catches roughly a third of WCAG issues. Manual
       screen-reader and keyboard passes (VoiceOver on iOS and Safari, NVDA on Windows) remain the next step and
       belong to the vendor’s build, where the markup is final. Lighthouse performance numbers are separate and will be shared before the December performance testing; they cover the landing page only.</p>
@@ -665,14 +672,13 @@
 
     <div class="callout">
       <ul>
-        <li><span class="pill partial">Partial</span><p><b>Skip-to-content link.</b> Not present; <code>#main</code> targets are on every page, so the vendor should add a visible-on-focus “Skip to main content” link as the first focusable element (completes 2.4.1).</p></li>
+        <li><span class="pill partial">Partial</span><p><b>Skip-to-content link.</b> Added Dec&nbsp;5 as the first focusable element on 40 pages, jumping to <code>#main</code>. It is English only (the label is not in the translation strings), and the landing page and the two auto-advance screens (Welcome back, Profile created) do not have one.</p></li>
         <li><span class="pill partial">Partial</span><p><b>Translation.</b> The language chosen on step 1 is saved and shown on the review page and in My profile. As of v1.4.1, placeholder Spanish, Arabic, Traditional Chinese, Urdu, French and Polish strings (not reviewed by a translator) cover the screens after language selection, the four program flows, tax credits and the dashboard. The prototype sets <code>&lt;html lang&gt;</code> and <code>dir</code> (right-to-left for Arabic and Urdu) from the chosen language (3.1.1); the pre-selection landing screens are English only. A translator must review every string before launch.</p></li>
         <li><span class="pill partial">Partial</span><p><b>Consistent help (3.2.6).</b> 311 appears on the not-eligible pages and the Eviction handoff only. If a help mechanism ships (311 line, chat), it needs the same place on every page.</p></li>
         <li><span class="pill partial">Partial</span><p><b>Stacked logo.</b> PNG at 30px; “Health” renders at ~9px, at the DOHMH 8pt floor. Swap to SVG from comms and verify legibility on device.</p></li>
         <li><span class="pill defer">Placeholder</span><p><b>Links the vendor must replace.</b> Energy discounts: the Benefits Enrollment Assistant link is the BEA staging start URL (<code>staging.nyc-bea.navateam.com/start</code>, in <code>scripts/pillars.js</code> and <code>eeap-next.html</code>); swap in the production URL at launch. Hospital bills: “Start your application” opens <code>dollarfor.org</code>, a stand-in for the simplified-application link. The NYC Health privacy-policy link on the privacy page is <code>href="#"</code>; the Frontdoor Benefits link on the SNAP review page now points to <code>openfrontdoor.com/privacy</code>. The Dollar For / CSS links (Hospital bills review) and the TSU link (Eviction review) are final.</p></li>
         <li><span class="pill defer">Placeholder</span><p><b>Demo data.</b> Enrollment-site names, addresses, hours and phone numbers; the returning-client demo record; and the hidden Health insurance consent subtext are fictional stand-ins. None are real people or numbers.</p></li>
         <li><span class="pill defer">Depends on partner feed</span><p><b>“Referral sent” state.</b> The dashboard marks a program “Referral sent” when the person finishes its flow; the prototype never receives a partner confirmation. The <code>?demo=submitted</code> flag exists only to preview the state.</p></li>
-        <li><span class="pill partial">Partial</span><p><b>Redundant entry (3.3.7).</b> After “Create an account” on the Welcome back screen, the contact fields are cleared and must be retyped. This is intended (the number cannot be reused), but only the phone number needs to change; consider keeping the other fields filled.</p></li>
         <li><span class="pill defer">Deferred</span><p><b>Manual audit.</b> Automated scan is clean; a defensible AA <em>claim</em> still needs VoiceOver / NVDA testing on the production markup, plus a check of the live regions in the header panels and interstitials with a real screen reader.</p></li>
       </ul>
     </div>
@@ -681,11 +687,20 @@
   <!-- 8 · Changes since Sep 3 ------------------------------------------- -->
   <section id="changes" aria-labelledby="h-changes">
     <div class="sec-head"><span class="sec-num" aria-hidden="true">08</span><h2 id="h-changes">What changed since Oct&nbsp;14</h2></div>
-    <p class="sec-intro">Accessibility-relevant changes in v1.4 and v1.4.1, so reviewers can re-test the right places.</p>
+    <p class="sec-intro">Accessibility-relevant changes in v1.4, v1.4.1 and the Dec&nbsp;5 audit fixes, so reviewers can re-test the right places.</p>
     <div class="callout">
       <ul>
+        <li><span class="pill ok">Built</span><p><b>Dec 5 · Control edges (1.4.11).</b> Fields, dropdowns, pickers, cards, chips and steppers use a <code>#8A8A8A</code> edge, up from <code>#DDDDDD</code> (1.36:1); the unchecked radio and checkbox match. Token: <code>--color-control-edge</code>.</p></li>
+        <li><span class="pill ok">Built</span><p><b>Dec 5 · Radios and checkboxes (1.4.1).</b> Every choice shows a Material Symbols Rounded radio (single-select) or checkbox (multi-select): <code>#8A8A8A</code> when unchosen, accent <code>#5D87A1</code> when chosen. A chosen card or tile also gets a 2px accent edge and a tint, drawn inset so nothing shifts. Multi-select tiles rest off-white with no edge. The Privacy “I agree” tile follows the same pattern.</p></li>
+        <li><span class="pill ok">Built</span><p><b>Dec 5 · Step numbers (1.4.3).</b> The numbered circles on the hand-off pages are <code>#4A7A96</code> with a white number (4.65:1; was <code>#5D87A1</code>, 3.86:1). The progress bar is an accent fill against a <code>#8A8A8A</code> outline.</p></li>
+        <li><span class="pill ok">Built</span><p><b>Dec 5 · Skip link (2.4.1).</b> “Skip to main content” is the first tab stop on 40 pages.</p></li>
+        <li><span class="pill ok">Built</span><p><b>Dec 5 · Redundant entry (3.3.7).</b> “Create an account” on Welcome back keeps the contact details and clears only the phone number.</p></li>
+        <li><span class="pill ok">Built</span><p><b>Dec 5 · Auto-advance screens (2.2.1).</b> After Welcome back and the sign-up welcome, focus moves to the dashboard’s main heading, and the “Profile created” heading is announced as a polite status.</p></li>
+        <li><span class="pill ok">Built</span><p><b>Dec 5 · Dashboard refresh.</b> Returning to the dashboard refreshes the cards in place instead of reloading the page, so the screen no longer blanks.</p></li>
+        <li><span class="pill ok">Built</span><p><b>Dec 5 · Hospital bills.</b> The first-question Yes / No cards are 56px and stacked on every screen size; the “What’s next” step 1 text is the same grey as step 2; the step 2 note wraps naturally on phones.</p></li>
+        <li><span class="pill ok">Built</span><p><b>Dec 5 · Windows High Contrast and 320px.</b> Forced-colors styling for the custom controls; the insurance Yes / No / Not sure row wraps at 320px (see Automated verification).</p></li>
         <li><span class="pill ok">Built</span><p><b>v1.4.1 · Chip rows.</b> Three-option rows (Yes / No / Not sure; Morning / Evening / Anytime) keep each label on one line and wrap as content-width chips; checked at 320, 390 and 768px in six languages with no horizontal scroll.</p></li>
-        <li><span class="pill ok">Built</span><p><b>v1.4.1 · Hand-off button.</b> “Back to dashboard” replaces “Return to dashboard” everywhere; on hand-offs it is the single primary action.</p></li>
+        <li><span class="pill ok">Built</span><p><b>v1.4.1 · Hand-off button.</b> “Back to dashboard” replaces “Return to dashboard” everywhere. Since Dec&nbsp;5 it is a link at the top left of every hand-off page, not a footer button.</p></li>
         <li><span class="pill ok">Built</span><p><b>v1.4.1 · Header logo.</b> Raised from 30px to 44px tall so the “Health” wordmark is legible; header height grows 61px to 69px.</p></li>
         <li><span class="pill ok">Built</span><p><b>v1.4.1 · Content.</b> SNAP “None of the above” path and consent text, energy-discount eligibility checklist and not-eligible explanation, new tax-credit outcome pages, “in-person” hyphenated as an adjective. Re-test the screen-reader order on these screens.</p></li>
         <li><span class="pill ok">Built</span><p><b>Five-step intake.</b> Language → privacy → contact → review → code, with one shared progress script. The review step is new: the last place to edit details before the code is sent. Contact-method choice and the programs page are gone.</p></li>
@@ -704,7 +719,7 @@
 
 <footer>
   <div class="wrap">
-    <span class="disclaimer">Prepared Aug&nbsp;28,&nbsp;2026 · Updated Nov&nbsp;12,&nbsp;2026 (v1.4.1) · Prototype, code-level conformance with an automated scan — a description of current coverage, not a certified audit.</span>
+    <span class="disclaimer">Prepared Aug&nbsp;28,&nbsp;2026 · Updated Dec&nbsp;5,&nbsp;2026 (v1.4.2 audit fixes) · Prototype, code-level conformance with an automated scan — a description of current coverage, not a certified audit.</span>
     <span>NYC Health · DOHMH — NYC Health and Affordability Connector</span>
   </div>
 </footer>
