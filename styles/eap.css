@@ -28,18 +28,13 @@
    Most common programs first; "Other / not listed" last. */
 .program-list { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; }
 .program-tile {
-  padding: 13.5px var(--space-2);
-  background: var(--color-bg);
-  border: 1px solid var(--color-neutral-700);   /* #707070 (WCAG 1.4.11) */
-  border-radius: var(--radius-frame);
-  transition: background-color 120ms var(--ease-out), border-color 120ms var(--ease-out), box-shadow 120ms var(--ease-out);
+  padding: var(--space-2);
+  background: var(--color-pillar-card);        /* off-white tile, no edge: the #707070 box is the control (WCAG 1.4.11) */
+  border-radius: 16px;
+  transition: background-color 120ms var(--ease-out);
 }
-.program-tile:has(.checkbox__input:checked) {
-  border-color: var(--color-accent);
-  box-shadow: inset 0 0 0 1px var(--color-accent);
-  background: var(--color-accent-fill);
-}
-.program-tile .checkbox__box { margin-top: 1.5px; }
+.program-tile:has(.checkbox__input:checked) { background: var(--color-accent-fill); }   /* checked: light tint; the box fills too */
+.program-tile .checkbox__box { margin-top: 1.5px; }   /* centres the 24px box on the first 27px line */
 .program-tile .checkbox__label {
   font-family: var(--type-body-family); font-size: var(--type-body-size); line-height: var(--type-body-line-height);
 }
