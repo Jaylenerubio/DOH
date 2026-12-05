@@ -12,7 +12,7 @@
 /* Balanced wrapping for the description. */
 .df .step__text { text-wrap: pretty; }
 
-/* Yes / No — big single-select choice cards, stacked full-width. The card
+/* Yes / No — single-select choice cards, stacked full-width. The card
    look/behaviour lives in components.css (.choice-card); here just the
    layout + height. */
 .choice-list {
@@ -21,7 +21,7 @@
   gap: var(--space-2);                        /* 16px between cards */
   margin-top: var(--space-3);                 /* 24px below the description */
 }
-.choice-list .choice-card { min-height: 108px; }
+.choice-list .choice-card { min-height: 56px; padding: var(--space-1) var(--space-2); }   /* 56px, same as the flow's buttons/fields */
 
 /* "You may not qualify" notice — sits just below the Yes / No cards. Shown when
    "No" is selected: it animates up slightly and fades into place. */
