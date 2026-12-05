@@ -110,13 +110,20 @@
       try { if (!Pillars.isCompleted(k) && !sessionStorage.getItem('nyc.outcome.' + k)) sessionStorage.removeItem(STORE[k]); } catch (e) {}
     });
     var stack = document.getElementById('appStack');
-    ORDER.forEach(function (k) { stack.appendChild(card(k)); });
+    /* Build every card first, then swap them in at once: no empty frame. */
+    var cards = ORDER.map(function (k) { return card(k); });
+    if (stack.replaceChildren) stack.replaceChildren.apply(stack, cards);
+    else { stack.innerHTML = ''; cards.forEach(function (n) { stack.appendChild(n); }); }
     var fs = document.getElementById('featuredSection'); if (fs) fs.hidden = true;
-    stack.addEventListener('click', function (e) { var a = e.target.closest('[data-apply]'); if (a) Pillars.markApplied(a.getAttribute('data-apply')); });
+    if (!stack.__wired) {
+      stack.__wired = true;
+      stack.addEventListener('click', function (e) { var a = e.target.closest('[data-apply]'); if (a) Pillars.markApplied(a.getAttribute('data-apply')); });
+    }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
-  /* Restored from the back/forward cache: re-read state (a flow may have been backed out of). */
-  window.addEventListener('pageshow', function (e) { if (e.persisted) location.reload(); });
+  /* Restored from the back/forward cache: re-read state (a flow may have been backed out of).
+     Refresh the cards in place. A full reload blanked the screen before repainting. */
+  window.addEventListener('pageshow', function (e) { if (e.persisted) init(); });
 })();
 
 /* Arriving from an auto-advancing screen (Welcome back, Profile created): no
