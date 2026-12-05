@@ -666,21 +666,20 @@ body {
      </div>
    ========================================================================= */
 .progress { display: flex; gap: 8px; }        /* 8px between bars */
-/* Remaining steps are OUTLINED (hollow) and completed steps are SOLID filled,
-   so progress reads by shape as well as color — the empty-pill state is no
-   longer an ~1:1 grey fill that low-vision users can't see. Border #949494 is
-   3:1 on white (1.4.11); accent fill is ~3.9:1. */
+/* Remaining steps are OUTLINED (hollow, #8A8A8A, 3.45:1 on white) and completed steps are
+   SOLID accent (#5D87A1, 3.86:1), so progress reads by shape and by colour (WCAG 1.4.1, 1.4.11),
+   the same rule as the radios and checkboxes: grey = not yet, accent = done. */
 .progress__seg {
   flex: 1 1 0;
   height: 8px;                                 /* 8px tall */
   border-radius: 999px;                        /* fully rounded */
   background: transparent;
-  border: 1px solid var(--color-brand);        /* outlined remaining — #225E7C */
+  border: 1px solid var(--color-control-edge); /* outlined remaining — #8A8A8A */
 }
 .progress__seg.is-complete,
 .progress__seg.is-active {
-  background: var(--color-brand);              /* solid filled — #225E7C */
-  border-color: var(--color-brand);
+  background: var(--color-accent);             /* solid filled — #5D87A1 */
+  border-color: var(--color-accent);
 }
 
 
