@@ -31,9 +31,9 @@
   padding: var(--space-2);
   background: var(--color-pillar-card);        /* off-white tile, no edge: the #8A8A8A box is the control (WCAG 1.4.11) */
   border-radius: 16px;
-  transition: background-color 120ms var(--ease-out);
+  transition: background-color 120ms var(--ease-out), box-shadow 120ms var(--ease-out);
 }
-.program-tile:has(.checkbox__input:checked) { background: var(--color-accent-fill); }   /* checked: light tint; the box fills too */
+.program-tile:has(.checkbox__input:checked) { background: var(--color-accent-fill); box-shadow: inset 0 0 0 2px var(--color-accent); }   /* checked: tint + 2px accent edge (inset), same as a chosen card */
 .program-tile .checkbox__box { margin-top: 1.5px; }   /* centres the 24px box on the first 27px line */
 .program-tile .checkbox__label {
   font-family: var(--type-body-family); font-size: var(--type-body-size); line-height: var(--type-body-line-height);
