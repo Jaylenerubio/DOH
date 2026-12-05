@@ -1232,13 +1232,13 @@ window.I18N_DICT = {
   "ar": "هناك احتمال كبير أن <span>{h}</span><br>سيخفّض فاتورتك أو يعفيك منها.",
   "zh": "<span>{h}</span>很有可能會減免或免除您的帳單。"
  },
- "They will work with you and the hospital<br>to fill in any gaps.": {
-  "es": "Trabajarán con usted y con el hospital<br>para completar cualquier información que falte.",
-  "ar": "سيعملون معك ومع المستشفى<br>لسدّ أي فجوات.",
+ "They will work with you and the hospital <br>to fill in any gaps.": {
+  "es": "Trabajarán con usted y con el hospital <br>para completar cualquier información que falte.",
+  "ar": "سيعملون معك ومع المستشفى <br>لسدّ أي فجوات.",
   "zh": "他們會與您和醫院合作，補齊任何缺漏的部分。",
-  "ur": "وہ کسی بھی کمی کو پورا کرنے کے لیے<br>آپ اور ہسپتال کے ساتھ کام کریں گے۔",
-  "fr": "Ils travailleront avec vous et l’hôpital<br>pour combler les éventuelles lacunes.",
-  "pl": "Będą współpracować z Tobą i szpitalem,<br>aby uzupełnić ewentualne braki."
+  "ur": "وہ کسی بھی کمی کو پورا کرنے کے لیے <br>آپ اور ہسپتال کے ساتھ کام کریں گے۔",
+  "fr": "Ils travailleront avec vous et l’hôpital <br>pour combler les éventuelles lacunes.",
+  "pl": "Będą współpracować z Tobą i szpitalem, <br>aby uzupełnić ewentualne braki."
  },
  "This includes bills from providers who treated you during your hospital visit, like radiologists, surgeons, or ER doctors.": {
   "es": "Esto incluye facturas de proveedores que lo atendieron durante su visita al hospital, como radiólogos, cirujanos o médicos de la sala de emergencias.",

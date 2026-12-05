@@ -15,7 +15,7 @@ One entry per drop. Newest first. Dates are the day the drop was tagged.
 - **Cards and chips (1.4.11):** the edge of unselected single-select cards and chips (Yes / No, Morning / Evening / Anytime, what do you need) is `#8A8A8A`, and so are the household stepper buttons and value; selected stays the `#5D87A1` edge with the tint.
 - **Checkboxes:** now the Material Symbols Rounded `check_box_outline_blank` / `check_box` icons (from the supplied SVGs), same technique as the radio. Unchecked `#8A8A8A`; checked `#5D87A1` with the tick cut out of the box. Multi-select option tiles (Anti-eviction situations, Energy discounts program list) stay off-white with no edge, since the box is the control; a checked tile gets a light tint. The Privacy "I agree" tile is unchanged.
 - **Hospital bills, first page:** the Yes / No cards are 56px tall and stacked full-width on every screen size (desktop was 108px; phones had them side by side).
-- **Hospital bills, what's next:** step 1 subtext ("You'll need proof of income" and the list) is now the same grey as the step 2 note; it was black.
+- **Hospital bills, what's next:** step 1 subtext ("You'll need proof of income" and the list) is now the same grey as the step 2 note; it was black. The step 2 note no longer forces a line break on phones (it wraps naturally; desktop keeps the break).
 
 ## v1.4.2 Landing page and mobile QA — 2026-11-13
 
