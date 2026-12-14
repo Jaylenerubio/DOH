@@ -18,7 +18,7 @@
      three states: no chip (not started / still screening), "Referral sent",
      or "No match". Tax credits has no chip when eligible (nothing is sent).
      Health insurance never gets "No match": OHIS takes every referral. */
-  var ORDER  = ['hospital-bills', 'medicaid', 'financial-help', 'tax-credits', 'anti-eviction', 'snap'];
+  var ORDER  = ['medicaid', 'snap', 'hospital-bills', 'anti-eviction', 'financial-help', 'tax-credits'];
   var TITLE  = { 'hospital-bills': 'Hospital bill forgiveness', 'medicaid': 'Health insurance', 'financial-help': 'Energy discounts', 'tax-credits': 'Tax credits', 'anti-eviction': 'Tenant support', 'snap': 'SNAP (food stamps)' };
   var DESC   = { 'hospital-bills': 'See if your hospital can lower or erase your medical bills.', 'medicaid': 'Sign up for or renew your coverage.', 'financial-help': 'Lower your monthly Con Edison and National Grid bills.', 'tax-credits': 'Get money back from up to 3 years of taxes.', 'anti-eviction': 'Get help staying in your home.', 'snap': 'Enroll or renew SNAP/EBT benefits.' };
   var ENTRY  = { 'hospital-bills': 'dollarfor.html', 'medicaid': 'hi.html', 'financial-help': 'eap.html', 'tax-credits': 'eitc.html', 'anti-eviction': 'tsu.html', 'snap': 'snap.html' };

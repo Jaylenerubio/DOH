@@ -11,7 +11,7 @@ window.Pillars = (function () {
   /* Program keys. 'financial-help' (the "Financial resources" pillar on the
      selection page) expands to two programs: Energy discounts (EAP flow,
      keeps the key) and Tax credits (EITC flow). */
-  var ORDER = ['hospital-bills', 'medicaid', 'anti-eviction', 'financial-help', 'tax-credits', 'snap'];
+  var ORDER = ['medicaid', 'snap', 'hospital-bills', 'anti-eviction', 'financial-help', 'tax-credits'];
   var META = {
     'hospital-bills': { label: 'Hospital bills',   entry: 'dollarfor.html', desc: 'Find out if your hospital will reduce or forgive your bills.' },
     'medicaid':       { label: 'Health insurance', entry: 'hi.html',        desc: 'Enroll in or renew free health insurance.' },
