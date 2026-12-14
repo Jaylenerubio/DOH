@@ -54,3 +54,8 @@
 .featured-row__desc { font-family: var(--type-body-family); font-size: var(--type-body-size); line-height: var(--type-body-line-height); color: var(--color-text-secondary); }
 
 .app-card__status { margin: var(--space-2) 0 0; font-family: var(--type-body-family); font-size: var(--type-body-size); line-height: var(--type-body-line-height); color: var(--color-text-secondary); }
+
+/* Fade in after Welcome back / Profile created (gate in dashboard.html's <head>). */
+html.dash-fade body { transition: opacity 200ms var(--ease-out); }
+html.dash-pending body { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { html.dash-fade body { transition: none; } }

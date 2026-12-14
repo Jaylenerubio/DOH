@@ -21,6 +21,28 @@
 <link rel="stylesheet" href="styles/tokens.css">
 <link rel="stylesheet" href="styles/components.css">
 <link rel="stylesheet" href="styles/dashboard.css">
+<script>
+/* Arriving from Welcome back or Profile created (scripts/interstitial.js leaves
+   the nyc.focusTitle flag): keep the page invisible until the greeting, cards and
+   logo are in place, then fade it in over 200ms, so it does not paint in pieces.
+   scripts/dashboard.js calls DashReveal() once the cards are built. Failsafe: shows after 2s. */
+(function () {
+  var from = false; try { from = sessionStorage.getItem('nyc.focusTitle') === '1'; } catch (e) {}
+  if (!from) { window.DashReveal = function () {}; return; }
+  var root = document.documentElement, done = false;
+  root.classList.add('dash-pending', 'dash-fade');
+  function show() { if (done) return; done = true; root.classList.remove('dash-pending'); }
+  window.DashReveal = function () {
+    requestAnimationFrame(function () {
+      var fonts = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
+      var logo = document.querySelector('.site-nav__logo');
+      var img = new Promise(function (r) { if (!logo || logo.complete) r(); else { logo.addEventListener('load', r); logo.addEventListener('error', r); } });
+      Promise.race([Promise.all([fonts, img]), new Promise(function (r) { setTimeout(r, 800); })]).then(show, show);
+    });
+  };
+  setTimeout(show, 2000);
+})();
+</script>
 <script src="scripts/i18n-gate.js"></script>
 </head>
 <body>

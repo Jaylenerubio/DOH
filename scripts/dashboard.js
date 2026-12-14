@@ -119,6 +119,7 @@
       stack.__wired = true;
       stack.addEventListener('click', function (e) { var a = e.target.closest('[data-apply]'); if (a) Pillars.markApplied(a.getAttribute('data-apply')); });
     }
+    if (window.DashReveal) DashReveal();   /* cards and greeting are in: fade the page in (see dashboard.html head) */
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
   /* Restored from the back/forward cache: re-read state (a flow may have been backed out of).
