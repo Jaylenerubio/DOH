@@ -819,7 +819,7 @@ body {
   display: flex;
   gap: var(--space-1);                    /* 8px between Back and Continue */
   padding: var(--space-2) var(--page-margin-x)
-           calc(var(--space-2) + env(safe-area-inset-bottom));
+           var(--footer-pad-b);
   border-top: 1px solid var(--color-neutral-200);
   background: var(--color-bg);
 }
@@ -2269,4 +2269,14 @@ bdi { white-space: nowrap; }   /* brand names and addresses stay in one piece in
     background-color: Highlight;
     border-color: Highlight;
   }
+}
+
+/* Global nav (banner toggle, logo, language, menu): no grey tap flash, and no hover
+   background that sticks after a tap on touch screens. Press feedback (:active) stays. */
+.top-banner__toggle, .site-nav a, .site-nav button, .hamburger {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+@media (hover: none) {
+  .hamburger:hover, .site-nav__translate:hover, .site-nav__link:hover, .site-nav__menu:hover { background: none; }
 }

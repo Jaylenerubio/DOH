@@ -114,6 +114,7 @@
   --space-5: 40px;
   --space-8: 64px;
   --page-margin-x: 16px;             /* mobile page gutter */
+  --footer-pad-b: calc(var(--space-2) + env(safe-area-inset-bottom));   /* space under Back / Continue */
 
   /* ---- Radius --------------------------------------------------------- */
   --radius-chip: 8px;
@@ -127,4 +128,12 @@
   /* Smooth accelerate-and-settle for the ticker slide/scale (easeInOutCubic).
      Reads as one continuous motion with no snappy tail. */
   --ease-move: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* iPhone Safari: its floating toolbar already leaves ~16pt under the page, so the pinned
+   Back / Continue bar uses 8px of its own to land at 24pt from the toolbar. Other browsers keep 16px. */
+@supports (-webkit-touch-callout: none) {
+  @media (max-width: 767px) {
+    :root { --footer-pad-b: calc(var(--space-1) + env(safe-area-inset-bottom)); }
+  }
 }
