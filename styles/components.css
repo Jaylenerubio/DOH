@@ -2280,3 +2280,12 @@ bdi { white-space: nowrap; }   /* brand names and addresses stay in one piece in
 @media (hover: none) {
   .hamburger:hover, .site-nav__translate:hover, .site-nav__link:hover, .site-nav__menu:hover { background: none; }
 }
+
+/* Phones: while a text field has focus (keyboard open), the Back / Continue bar stops being
+   pinned and scrolls with the page, so it does not cover the fields under the one being
+   typed in. It pins again when the field loses focus. CSS only (:has, iOS 15.4+). */
+@media (max-width: 767px) {
+  html:has(:is(input:not([type="checkbox"], [type="radio"], [type="button"], [type="submit"]), textarea):focus) :is(.step__footer, .lang-page__footer) {
+    position: static;
+  }
+}
