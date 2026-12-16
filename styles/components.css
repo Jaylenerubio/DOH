@@ -2289,3 +2289,18 @@ bdi { white-space: nowrap; }   /* brand names and addresses stay in one piece in
     position: static;
   }
 }
+
+/* =========================================================================
+   Touch and text polish (all pages)
+   - No grey tap flash; no double-tap zoom (pinch zoom still works, WCAG 1.4.4).
+   - Buttons and choice cards can't be text-selected; titles and body copy can.
+   - No orphans: a last line is never a single word (Safari 26+, Chrome 117+; older browsers ignore it).
+   ========================================================================= */
+html { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+button, .btn, [role="button"], [role="radio"], [role="checkbox"], [role="option"], [role="tab"], summary,
+.choice-card, .option-card, .chip, .field__more, .site-nav a, .top-banner__toggle {
+  -webkit-user-select: none;
+  user-select: none;
+}
+h1, h2, h3, h4, .step__title, .nstep__title, summary { text-wrap: balance; }
+p, li, .step__text, .snap-sec__text, .df-note__body { text-wrap: pretty; }

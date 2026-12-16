@@ -38,8 +38,11 @@
 /* Insurance answer — Yes / No / Not sure, three across. */
 .choice-row {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));   /* minmax(0) so "Not sure" can wrap instead of pushing the page wider at 320px (WCAG 1.4.10) */
+  grid-template-columns: minmax(0, 1fr);      /* phones: Yes / No / Not sure stacked, one per row */
   gap: var(--space-1);                        /* 8px between */
+}
+@media (min-width: 768px) {
+  .choice-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }   /* tablet and up: three across */
 }
 .choice-row .choice-card { min-height: 64px; padding: var(--space-2); }
 
