@@ -18,6 +18,12 @@
 /* Two-up row (Yes / No, Morning / Evening). */
 .qgroup__row { display: flex; flex-wrap: wrap; gap: var(--space-1); margin-top: 12px; }
 .qgroup__row .choice-card { flex: 1 1 0; width: auto; min-width: max-content; max-width: 100%; white-space: nowrap; min-height: 56px; padding: var(--space-1) var(--space-2); }  /* one line per label; chips share the row at equal widths (all screen sizes) and drop to the next row only when a label would not fit */
+
+/* Phones: Yes / No / Not sure (and other short answer sets) stack vertically, one card per row. */
+@media (max-width: 767px) {
+  .qgroup__row { flex-direction: column; }
+  .qgroup__row .choice-card { flex: 0 0 auto; width: 100%; }
+}
 /* Multi-select chips: same square-cornered card as Yes/No, sharing the row
    at equal widths; a chip only wraps to the next row when its label would
    otherwise truncate. */

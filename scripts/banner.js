@@ -55,6 +55,10 @@
     if (get('nyc.channel') !== 'self') return;
     nav.classList.add('is-self');
     var hasRecord = !!get('nyc.recordId');
+    /* Menu (My profile, Sign out) only inside the signed-in area: the dashboard and My profile.
+       Sign-up, sign-in and the program flows never show it, even when a record already exists. */
+    var page = pg.replace(/\.html$/, '');
+    var showMenu = hasRecord && (page === 'dashboard' || page === 'profile');
 
     var logo = nav.querySelector('.site-nav__inner > a');
     if (logo) { logo.setAttribute('href', hasRecord ? 'dashboard.html' : 'home.html'); logo.setAttribute('aria-label', hasRecord ? T('home_aria', 'NYC Health — your dashboard') : 'NYC Health — home'); }
@@ -70,7 +74,7 @@
 
     /* Desktop text links + hamburger (record only) */
     var menuBtn = null;
-    if (hasRecord) {
+    if (showMenu) {
       var links = document.createElement('div'); links.className = 'site-nav__links';
       links.innerHTML = '<a class="site-nav__link" href="profile.html">' + T('my_profile', 'My profile') + '</a><a class="site-nav__link" href="home.html" data-signout>' + T('sign_out', 'Sign out') + '</a>';
       actions.insertBefore(links, langBtn || null);
@@ -84,7 +88,7 @@
     /* Panels */
     function panel(id, label) { var p = document.createElement('div'); p.className = 'site-panel'; p.id = id; p.hidden = true; p.setAttribute('role', 'dialog'); p.setAttribute('aria-modal', 'true'); p.setAttribute('aria-label', label); nav.appendChild(p); return p; }
     var menuPanel = null;
-    if (hasRecord) {
+    if (showMenu) {
       menuPanel = panel('siteMenuPanel', T('account_menu', 'Account menu'));
       menuPanel.innerHTML = '<nav class="site-panel__inner" aria-label="' + T('account', 'Account') + '"><a class="site-panel__item" href="profile.html">' + T('my_profile', 'My profile') + '</a><a class="site-panel__item" href="home.html" data-signout>' + T('sign_out', 'Sign out') + '</a></nav>';
     }

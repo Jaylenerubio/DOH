@@ -819,7 +819,7 @@ body {
   display: flex;
   gap: var(--space-1);                    /* 8px between Back and Continue */
   padding: var(--space-2) var(--page-margin-x)
-           calc(var(--space-2) + env(safe-area-inset-bottom));
+           var(--footer-pad-b);
   border-top: 1px solid var(--color-neutral-200);
   background: var(--color-bg);
 }
@@ -2270,3 +2270,37 @@ bdi { white-space: nowrap; }   /* brand names and addresses stay in one piece in
     border-color: Highlight;
   }
 }
+
+/* Global nav (banner toggle, logo, language, menu): no grey tap flash, and no hover
+   background that sticks after a tap on touch screens. Press feedback (:active) stays. */
+.top-banner__toggle, .site-nav a, .site-nav button, .hamburger {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+@media (hover: none) {
+  .hamburger:hover, .site-nav__translate:hover, .site-nav__link:hover, .site-nav__menu:hover { background: none; }
+}
+
+/* Phones: while a text field has focus (keyboard open), the Back / Continue bar stops being
+   pinned and scrolls with the page, so it does not cover the fields under the one being
+   typed in. It pins again when the field loses focus. CSS only (:has, iOS 15.4+). */
+@media (max-width: 767px) {
+  html:has(:is(input:not([type="checkbox"], [type="radio"], [type="button"], [type="submit"]), textarea):focus) :is(.step__footer, .lang-page__footer) {
+    position: static;
+  }
+}
+
+/* =========================================================================
+   Touch and text polish (all pages)
+   - No grey tap flash; no double-tap zoom (pinch zoom still works, WCAG 1.4.4).
+   - Buttons and choice cards can't be text-selected; titles and body copy can.
+   - No orphans: a last line is never a single word (Safari 26+, Chrome 117+; older browsers ignore it).
+   ========================================================================= */
+html { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+button, .btn, [role="button"], [role="radio"], [role="checkbox"], [role="option"], [role="tab"], summary,
+.choice-card, .option-card, .chip, .field__more, .site-nav a, .top-banner__toggle {
+  -webkit-user-select: none;
+  user-select: none;
+}
+h1, h2, h3, h4, .step__title, .nstep__title, summary { text-wrap: balance; }
+p, li, .step__text, .snap-sec__text, .df-note__body { text-wrap: pretty; }

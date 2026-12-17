@@ -24,7 +24,7 @@
 /* Footer: two full-width actions stacked. */
 .eap-ineligible__actions {
   display: flex; flex-direction: column; gap: 12px;
-  padding: var(--space-2) var(--page-margin-x) calc(var(--space-2) + env(safe-area-inset-bottom));
+  padding: var(--space-2) var(--page-margin-x) var(--footer-pad-b);
   border-top: 1px solid var(--color-neutral-200); background: var(--color-bg);
 }
 
