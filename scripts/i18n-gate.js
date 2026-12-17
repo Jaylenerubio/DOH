@@ -11,7 +11,7 @@
   var TRANSLATED = ['es', 'ar', 'zh', 'ur', 'fr', 'pl'];
   var l = '';
   try { l = sessionStorage.getItem('nyc.language') || ''; } catch (e) {}
-  if (TRANSLATED.indexOf(l) === -1) { window.I18nGate = { reveal: function () {} }; return; }
+  if (TRANSLATED.indexOf(l) === -1) { window.I18nGate = { reveal: function () {}, needsDict: false }; return; }
 
   var root = document.documentElement, done = false;
   root.classList.add('i18n-pending');
@@ -27,6 +27,6 @@
       Promise.race([ready, new Promise(function (r) { setTimeout(r, 800); })]).then(show, show);
     });
   }
-  window.I18nGate = { reveal: reveal };
+  window.I18nGate = { reveal: reveal, needsDict: true };
   setTimeout(show, 2500);
 })();
