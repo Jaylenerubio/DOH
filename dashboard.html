@@ -21,31 +21,56 @@
 <link rel="stylesheet" href="styles/tokens.css">
 <link rel="stylesheet" href="styles/components.css">
 <link rel="stylesheet" href="styles/dashboard.css">
+<link rel="stylesheet" href="styles/interstitial.css">
 <script>
-/* Arriving from Welcome back or Profile created (scripts/interstitial.js leaves
-   the nyc.focusTitle flag): keep the page invisible until the greeting, cards and
-   logo are in place, then fade it in over 200ms, so it does not paint in pieces.
-   scripts/dashboard.js calls DashReveal() once the cards are built. Failsafe: shows after 2s. */
+/* Arriving from Welcome back or Profile created (scripts/interstitial.js leaves the
+   nyc.focusTitle flag and a copy of its text in nyc.cover): open already showing that
+   screen, let the greeting, cards and logo build underneath, then dissolve the cover
+   away. The hand-off is invisible and the dashboard never paints in pieces.
+   scripts/dashboard.js calls DashReveal() once the cards are built.
+   Failsafe: the cover lifts after 2s. */
 (function () {
-  var from = false; try { from = sessionStorage.getItem('nyc.focusTitle') === '1'; } catch (e) {}
-  if (!from) { window.DashReveal = function () {}; return; }
-  var root = document.documentElement, done = false;
-  root.classList.add('dash-pending', 'dash-fade');
-  function show() { if (done) return; done = true; root.classList.remove('dash-pending'); }
+  var from = false, cover = '';
+  try { from = sessionStorage.getItem('nyc.focusTitle') === '1'; cover = sessionStorage.getItem('nyc.cover') || ''; sessionStorage.removeItem('nyc.cover'); } catch (e) {}
+  if (!from || !cover) { window.DashReveal = function () {}; return; }
+  var done = false;
+  window.DashCoverHTML = cover;
+  function lift() {
+    if (done) return; done = true;
+    var c = document.querySelector('.dash-cover'); if (!c) return;
+    c.classList.add('is-leaving');
+    setTimeout(function () { if (c.parentNode) c.parentNode.removeChild(c); }, 300);
+  }
+  /* The translation gate hides the page for non-English languages; lift after it. */
+  function afterTranslation(fn) {
+    var root = document.documentElement;
+    if (!root.classList.contains('i18n-pending')) { fn(); return; }
+    var mo = new MutationObserver(function () { if (!root.classList.contains('i18n-pending')) { mo.disconnect(); fn(); } });
+    mo.observe(root, { attributes: true, attributeFilter: ['class'] });
+    setTimeout(function () { mo.disconnect(); fn(); }, 2600);
+  }
   window.DashReveal = function () {
     requestAnimationFrame(function () {
       var fonts = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
       var logo = document.querySelector('.site-nav__logo');
       var img = new Promise(function (r) { if (!logo || logo.complete) r(); else { logo.addEventListener('load', r); logo.addEventListener('error', r); } });
-      Promise.race([Promise.all([fonts, img]), new Promise(function (r) { setTimeout(r, 800); })]).then(show, show);
+      Promise.race([Promise.all([fonts, img]), new Promise(function (r) { setTimeout(r, 800); })]).then(function () { afterTranslation(lift); });
     });
   };
-  setTimeout(show, 2000);
+  setTimeout(lift, 2000);
 })();
 </script>
 <script src="scripts/i18n-gate.js"></script>
 </head>
 <body>
+  <script>
+    /* Cover for arrivals from Welcome back / Profile created (see the head script). */
+    if (window.DashCoverHTML) {
+      var dc = document.createElement('div'); dc.className = 'dash-cover'; dc.setAttribute('aria-hidden', 'true');
+      dc.innerHTML = '<div class="interstitial is-visible">' + window.DashCoverHTML + '</div>';
+      document.body.insertBefore(dc, document.body.firstChild);
+    }
+  </script>
   <a class="skip-link" href="#main">Skip to main content</a>
   <div class="step dash">
 

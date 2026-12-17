@@ -55,7 +55,9 @@
 
 .app-card__status { margin: var(--space-2) 0 0; font-family: var(--type-body-family); font-size: var(--type-body-size); line-height: var(--type-body-line-height); color: var(--color-text-secondary); }
 
-/* Fade in after Welcome back / Profile created (gate in dashboard.html's <head>). */
-html.dash-fade body { transition: opacity 200ms var(--ease-out); }
-html.dash-pending body { opacity: 0; }
-@media (prefers-reduced-motion: reduce) { html.dash-fade body { transition: none; } }
+/* Cover shown on arrival from Welcome back / Profile created (see dashboard.html): the same
+   screen, held over the dashboard while it builds, then dissolved. visibility:visible keeps it
+   showing under the translation gate (html.i18n-pending body{visibility:hidden}). */
+.dash-cover { position: fixed; inset: 0; z-index: 1000; background: var(--color-bg); visibility: visible; transition: opacity 250ms var(--ease-out); }
+.dash-cover.is-leaving { opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .dash-cover { transition: none; } }

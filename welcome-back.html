@@ -37,7 +37,7 @@
     (function () {
       var c = {}; try { c = JSON.parse(sessionStorage.getItem('nyc.contact') || '{}'); } catch (e) {}
       if (c.firstName) document.getElementById('title').textContent = 'Welcome back, ' + c.firstName;
-      Interstitial.show(); Interstitial.go('dashboard.html', 1400);
+      Interstitial.show(); Interstitial.go('dashboard.html', 1400, { cover: true });
     })();
   </script>
 </body>
