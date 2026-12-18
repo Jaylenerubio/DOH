@@ -2169,10 +2169,15 @@ body.menu-open { overflow: hidden; }
    ========================================================================= */
 .handoff__back {
   display: inline-flex; align-items: center; gap: 6px;
-  min-height: 44px; margin: -10px 0 22px -4px; padding: 0 4px;   /* 32px visual gap to the title */
+  min-height: 44px; margin: -10px 0 22px -10px; padding: 0 10px;   /* 32px visual gap to the title; text aligns with it */
   font-family: var(--type-button-family); font-weight: 600; font-size: 18px; line-height: 1;
-  color: var(--color-text); text-decoration: none; border-radius: 4px;
+  color: var(--color-text); text-decoration: none; border-radius: 8px;
+  -webkit-tap-highlight-color: transparent;
 }
+/* Black in every state; hover fill like the Profile and Log out nav links. */
+.handoff__back:link, .handoff__back:visited, .handoff__back:hover, .handoff__back:active { color: var(--color-text); }
+.handoff__back:hover { background: var(--color-neutral-100); }
+@media (hover: none) { .handoff__back:hover { background: none; } }
 .handoff__back svg { width: 24px; height: 24px; flex: 0 0 auto; }
 .handoff__back:focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-ring-offset); }
 .handoff-view .step__text { color: var(--color-text-secondary); }

@@ -205,5 +205,22 @@
       e.preventDefault(); items[next].focus(); items[next].click();
     });
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', radiogroupKeys); else radiogroupKeys();
+  /* One Tab stop per group (roving tabindex): the chosen card, or the first if none is chosen.
+     Kept in sync whenever any card's aria-checked changes. */
+  function rove(g) {
+    var items = Array.prototype.slice.call(g.querySelectorAll('[role="radio"]'));
+    if (!items.length) return;
+    var on = items.filter(function (el) { return el.getAttribute('aria-checked') === 'true'; })[0] || items[0];
+    items.forEach(function (el) { el.tabIndex = el === on ? 0 : -1; });
+  }
+  function roving() {
+    var groups = document.querySelectorAll('[role="radiogroup"]');
+    Array.prototype.forEach.call(groups, function (g) {
+      rove(g);
+      new MutationObserver(function () { rove(g); })
+        .observe(g, { subtree: true, attributes: true, attributeFilter: ['aria-checked'], childList: true });
+    });
+  }
+  function init() { radiogroupKeys(); roving(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

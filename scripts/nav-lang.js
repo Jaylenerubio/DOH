@@ -6,7 +6,7 @@
 (function () {
   'use strict';
   var LANGS = [['en','English'],['es','Spanish'],['zh','Chinese (Traditional)'],['ru','Russian'],['bn','Bengali'],['ht','Haitian Creole'],['ko','Korean'],['ar','Arabic'],['ur','Urdu'],['fr','French'],['pl','Polish']];
-  var CHECK = '<svg class="listbox__check" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12 L10 17 L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var CHECK = '<svg class="listbox__check" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="m378-332 363-363q9-9 21.5-9t21.5 9q9 9 9 21.5t-9 21.5L399-267q-9 9-21 9t-21-9L175-449q-9-9-8.5-21.5T176-492q9-9 21.5-9t21.5 9l159 160Z"/></svg>';
   function current() { try { return sessionStorage.getItem('nyc.language') || ''; } catch (e) { return ''; } }
   function init() {
     var btn = document.querySelector('.site-nav__translate');

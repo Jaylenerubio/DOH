@@ -41,10 +41,10 @@
     { id: 'belongings', label: 'Your landlord threw out your belongings without a court order.' },
     { id: 'none', label: 'None of the above. (I have a different housing issue.)' }
   ];
-  var CHECK = '<svg class="checkbox__check" viewBox="0 0 24 24" fill="none"><path d="M5 12 L10 17 L19 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var CHECK = '<svg class="checkbox__check" viewBox="0 -960 960 960" fill="currentColor"><path d="m378-332 363-363q9-9 21.5-9t21.5 9q9 9 9 21.5t-9 21.5L399-267q-9 9-21 9t-21-9L175-449q-9-9-8.5-21.5T176-492q9-9 21.5-9t21.5 9l159 160Z"/></svg>';
   // Plain check for the read-only view (the checkbox__check class is hidden
   // until its input is checked, which doesn't apply here).
-  var VIEW_CHECK = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12 L10 17 L19 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var VIEW_CHECK = '<svg viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="m378-332 363-363q9-9 21.5-9t21.5 9q9 9 9 21.5t-9 21.5L399-267q-9 9-21 9t-21-9L175-449q-9-9-8.5-21.5T176-492q9-9 21.5-9t21.5 9l159 160Z"/></svg>';
 
   function fillInfo() {
     var contact = {};
