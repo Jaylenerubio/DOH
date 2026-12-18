@@ -730,7 +730,7 @@ body {
 }
 /* Inline links inside a checkbox/label: keep the label colour, underlined so
    they read as links, while remaining real, accessible links. */
-.checkbox__label a { color: var(--color-link); text-decoration: underline; text-underline-offset: 2px; }
+.checkbox__label a { color: var(--color-link); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
 
 
 /* =========================================================================
@@ -884,7 +884,7 @@ body {
   line-height: var(--type-ui-16-line-height);
   color: var(--color-text-secondary);
 }
-.disclosure a { color: var(--color-link); text-decoration: underline; text-underline-offset: 2px; }
+.disclosure a { color: var(--color-link); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
 
 /* ---- Tablet (≥768px): applies to every step screen -----------------------
    72px gutters, progress flush to the nav with 16px above/below the bar, and
@@ -2001,7 +2001,7 @@ a.featured-row { text-decoration: none; color: inherit; }
 }
 .consent-note p { margin: 0; }
 .consent-note p + p { margin-top: var(--space-2); }
-.consent-note a { color: var(--color-link); text-decoration: underline; text-underline-offset: 2px; }
+.consent-note a { color: var(--color-link); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
 .consent-note.is-tbd { color: var(--color-text-secondary); font-style: italic; }
 
 /* Header language menu (translate button) — a .listbox anchored under the
