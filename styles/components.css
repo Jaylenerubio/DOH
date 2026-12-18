@@ -7,7 +7,6 @@
    Implemented now (needed by Home):
      .btn / .btn--primary        progressive action button
      .btn--secondary             neutral (Back / Close / Read-more) button
-     .link-action                inline text-link action
      .program-card               ticker-tape program pillar card
 
    Scaffolded for upcoming screens (markup contract below, styles minimal
@@ -76,7 +75,6 @@ html, body { margin: 0; padding: 0; height: 100%; }
    combobox and checkboxes keep their own accent edge+fill focus style; the
    copy-field button keeps its inset ring (its container clips an outset one). */
 .btn:focus-visible,
-.link-action:focus-visible,
 .carousel__arrow:focus-visible,
 .site-nav__translate:focus-visible,
 .site-nav__inner > a:focus-visible,
@@ -218,8 +216,7 @@ body {
 
 
 /* ---- Reset shared by all component text ------------------------------- */
-.btn,
-.link-action { font-family: var(--font-body); }
+.btn { font-family: var(--font-body); }
 
 
 /* =========================================================================
@@ -297,26 +294,6 @@ body {
 
 /* Regular-weight label variant (read more / show less). */
 .btn--label-regular { font-weight: var(--type-button-weight-regular); }
-
-
-/* =========================================================================
-   Inline text-link action  (e.g. "Return to your session")
-   ========================================================================= */
-.link-action {
-  display: inline-block;
-  background: none;
-  border: none;
-  padding: var(--space-1);
-  font-size: var(--type-button-size);
-  font-weight: var(--type-button-weight);
-  line-height: var(--type-button-line-height);
-  color: var(--color-brand);          /* reads as a link (7:1); underlined so the
-                                         affordance shows without hover on mobile */
-  text-decoration: underline;
-  text-underline-offset: 2px;
-  cursor: pointer;
-  touch-action: manipulation;
-}
 
 
 /* =========================================================================
