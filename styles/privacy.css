@@ -18,7 +18,7 @@
 .ack__subtitle { margin: var(--space-3) 0 0; font-family: var(--type-card-family); font-weight: var(--type-card-weight); font-size: var(--type-card-size); line-height: var(--type-card-line-height); }     /* 24px below the title */
 .ack__intro { margin: var(--space-3) 0 0; }
 .ack__intro strong { font-weight: 600; }
-.ack__link { color: var(--color-link); text-decoration: underline; }
+.ack__link { color: var(--color-link); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
 .ack__link:focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-ring-offset); border-radius: 4px; }        /* 32px below the subtitle */
 
 /* Numbered clauses — number at the left margin, text hangs indented. */
