@@ -35,16 +35,9 @@
 .df-stepper__btn:disabled { opacity: .2; cursor: default; }   /* same as the Energy discounts stepper */
 .df-stepper__value { font-variant-numeric: tabular-nums; }
 
-/* Insurance answer — Yes / No / Not sure, three across. */
-.choice-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);      /* phones: Yes / No / Not sure stacked, one per row */
-  gap: var(--space-1);                        /* 8px between */
-}
-@media (min-width: 768px) {
-  .choice-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }   /* tablet and up: three across */
-}
-.choice-row .choice-card { min-height: 64px; padding: var(--space-2); }
+/* Insurance answer — Yes / No / Not sure, a stacked list on every screen size (design system, Dec 17). */
+.choice-row { display: flex; flex-direction: column; gap: 12px; }
+.choice-row .choice-card { min-height: 56px; padding: 13.5px var(--space-2); align-items: flex-start; justify-content: flex-start; text-align: start; }
 
 /* ---- Tablet (≥768px): match the roomier field height. ------------------ */
 @media (min-width: 768px) {

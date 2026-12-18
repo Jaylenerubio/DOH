@@ -12,19 +12,8 @@
   color: var(--color-text);
 }
 .qgroup__hint { color: var(--color-text-secondary); font-size: inherit; }
-/* Stacked full-width single-select cards, left-aligned label. */
-.qgroup__list { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; }
-.qgroup__list .choice-card { min-height: 56px; padding: 13.5px var(--space-2); align-items: flex-start; justify-content: flex-start; text-align: start; }   /* radio sits on the first line; padding keeps one-line cards 56px */
-/* Two-up row (Morning / Evening) hugs too, for consistency. */
-.qgroup__row { display: flex; flex-wrap: wrap; gap: var(--space-1); margin-top: 12px; }
-.qgroup__row .choice-card { flex: 1 1 0; width: auto; min-width: max-content; max-width: 100%; white-space: nowrap; min-height: 56px; padding: var(--space-1) var(--space-2); }  /* one line per label; chips share the row at equal widths (all screen sizes) and drop to the next row only when a label would not fit */
-
-/* Phones: Yes / No / Not sure (and other short answer sets) stack vertically, one card per row. */
-@media (max-width: 767px) {
-  .qgroup__row { flex-direction: column; }
-  .qgroup__row .choice-card { flex: 0 0 auto; width: 100%; }
-}
-/* Chips: square-cornered cards sharing the row at equal widths; a chip wraps
-   to the next row only when its label would otherwise truncate. */
-.qgroup__chips { display: flex; flex-wrap: wrap; gap: var(--space-1); margin-top: 12px; }
-.qgroup__chips .choice-card { flex: 1 1 100%; width: auto; max-width: 100%; min-height: 56px; padding: 13.5px var(--space-2); align-items: flex-start; justify-content: flex-start; text-align: start; }  /* long labels: one full-width card per row, edges aligned */
+/* Single-select cards are always a stacked list, left-aligned (design system, Dec 17).
+   .qgroup__row (Yes / No / Not sure) and .qgroup__chips keep their class names for the
+   scripts, but no longer sit side by side. */
+.qgroup__list, .qgroup__row, .qgroup__chips { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; }
+.qgroup__list .choice-card, .qgroup__row .choice-card, .qgroup__chips .choice-card { min-height: 56px; padding: 13.5px var(--space-2); align-items: flex-start; justify-content: flex-start; text-align: start; }   /* radio sits on the first line; padding keeps one-line cards 56px */
