@@ -75,7 +75,7 @@
       html = head(key) + '<p class="app-card__desc">' + DESC[key] + '</p>' +
         '<div class="app-card__cta"><a class="btn btn--outline" href="' + ENTRY[key] + '">Get started</a></div>';
     } else if (st === 'referral') {
-      var applyBtn = (Pillars.APPLY[key] && !(key === 'hospital-bills' && Pillars.usesCss())) ? (Pillars.applyUrl(key) === '#' ? '<a class="btn btn--primary" href="#" data-apply="' + key + '">Start application</a>' : '<a class="btn btn--primary" href="' + Pillars.applyUrl(key) + '" target="_blank" rel="noopener" data-apply="' + key + '">Start application<span class="sr-only"> (opens in new tab)</span></a>') : '';
+      var applyBtn = (Pillars.APPLY[key] && !(key === 'hospital-bills' && Pillars.usesCss())) ? (Pillars.applyUrl(key) === '#' ? '<a class="btn btn--primary" href="bea-handoff.html" data-apply="' + key + '">Start application</a>' : '<a class="btn btn--primary" href="' + Pillars.applyUrl(key) + '" target="_blank" rel="noopener" data-apply="' + key + '">Start application<span class="sr-only"> (opens in new tab)</span></a>') : '';
       if (key === 'tax-credits') {   /* nothing is sent: no chip */
         html = head(key) + '<p class="app-card__status">' + (eitc().filed === 'every' ? 'Check whether you claimed the Earned Income Tax Credit.' : 'Start your application with GetYourRefund, an NYC Health partner.') + '</p>';
         if (eitc().filed === 'every') applyBtn = '';

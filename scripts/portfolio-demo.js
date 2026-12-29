@@ -68,6 +68,7 @@
     '.pf-case:hover{background:#F4F4F4}' +
     '.pf-case strong{display:block;font-weight:600}' +
     '.pf-case span{display:block;color:#565656;font-size:14px;line-height:20px}' +
+    '.pf-embedded .pf-bar{padding-top:18px}' +
     '.pf-hint{margin:8px 0 0;padding:8px 12px;border:1px dashed #8A8A8A;border-radius:8px;background:#FFFBEA;font:400 14px/20px "Public Sans",system-ui,sans-serif;color:#191919}';
 
   function el(tag, attrs, html) { var n = document.createElement(tag); for (var k in attrs) n.setAttribute(k, attrs[k]); if (html != null) n.innerHTML = html; return n; }
@@ -94,6 +95,9 @@
   function init() {
     if (document.querySelector('.pf-bar')) return;
     var style = el('style', {}); style.textContent = CSS; document.head.appendChild(style);
+    /* Inside the portfolio embed (a rounded phone frame), give the bar room below the frame's corners. */
+    var embedded = false; try { embedded = window.self !== window.top; } catch (e) { embedded = true; }
+    if (embedded) document.documentElement.classList.add('pf-embedded');
     var bar = el('aside', { 'class': 'pf-bar', 'aria-label': 'Prototype controls' },
       '<span class="pf-bar__label"><span class="pf-bar__dot" aria-hidden="true"></span>Prototype &middot; sample data</span>' +
       '<span class="pf-bar__actions"><button type="button" data-pf="dash">Skip to dashboard</button><button type="button" data-pf="cases" aria-haspopup="dialog">Try an edge case</button></span>');

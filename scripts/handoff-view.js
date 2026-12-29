@@ -148,7 +148,7 @@
       var fresh = btn.cloneNode(false); fresh.innerHTML = cfg.finish + '<span class="sr-only"> (opens in new tab)</span>'; btn.parentNode.replaceChild(fresh, btn);
       fresh.addEventListener('click', function () {
         var u = P ? P.applyUrl(key) : '#';
-        if (u.charAt(0) !== '#') window.open(u, '_blank', 'noopener');
+        if (u.charAt(0) !== '#') window.open(u, '_blank', 'noopener'); else window.location.href = 'bea-handoff.html';
       });
     }
   }
