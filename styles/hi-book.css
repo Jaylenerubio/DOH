@@ -36,11 +36,13 @@
 @media (hover: hover) { .picker__arrow:not([aria-disabled="true"]):hover { background: var(--color-neutral-100); } }
 .picker__arrow:focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-ring-offset); }
 
-/* Days: five across. Radio indicator on top, then weekday and date. */
+/* Days: five across, weekday over date, 75px tall. No radio (Dec 29): the selected fill and edge carry the choice. */
 .picker__days { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-1); margin-top: var(--space-3); }
 .picker__day {
-  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
   min-width: 0;
+  height: 75px;
+  box-sizing: border-box;
   padding: var(--space-1) 2px;
   border: 1px solid var(--color-control-edge);
   border-radius: var(--radius-frame);
@@ -51,13 +53,6 @@
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
 }
-.picker__day::before {
-  content: "";
-  width: 1.25rem; height: 1.25rem; margin-bottom: 2px;
-  background-color: var(--color-control-edge);
-  -webkit-mask: var(--icon-radio-off) center / contain no-repeat;
-          mask: var(--icon-radio-off) center / contain no-repeat;
-}
 .picker__day-week { font-family: var(--type-ui-16-family); font-size: var(--type-ui-16-size); line-height: var(--type-ui-16-line-height); color: var(--color-text-secondary); }
 .picker__day-date { font-family: var(--type-body-family); font-size: var(--type-body-size); line-height: var(--type-body-line-height); }
 .picker__day[aria-checked="true"] {
@@ -65,14 +60,8 @@
   box-shadow: inset 0 0 0 1px var(--color-accent);
   background: var(--color-accent-fill);
 }
-.picker__day[aria-checked="true"]::before {
-  background-color: var(--color-accent);
-  -webkit-mask-image: var(--icon-radio-on);
-          mask-image: var(--icon-radio-on);
-}
 /* A fully booked week: days greyed, not choosable. */
 .picker__day[aria-disabled="true"] { border-color: transparent; background: var(--color-neutral-100); cursor: default; }
-.picker__day[aria-disabled="true"]::before { display: none; }
 .picker__day[aria-disabled="true"] :is(.picker__day-week, .picker__day-date) { color: var(--color-text-disabled); }
 .picker__day:focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-ring-offset); }
 
