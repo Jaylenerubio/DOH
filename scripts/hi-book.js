@@ -108,7 +108,7 @@
           s.setAttribute('aria-checked', h === slot ? 'true' : 'false');
           s.tabIndex = h === slot || (slot == null && i === 0) ? 0 : -1;
           s.textContent = S.hour(h);
-          s.addEventListener('click', function () { slot = h; A11y.clearStepError(err); render('.picker__slot[aria-checked="true"]'); });
+          s.addEventListener('click', function () { slot = h; A11y.clearStepError(err); render('.picker__slot[aria-checked="true"]'); showBox(); });
           grid.appendChild(s);
         });
         keys(grid);
@@ -128,6 +128,16 @@
       skip.className = 'btn ' + (noneLeft ? 'btn--primary' : 'btn--secondary');
 
       if (focusSel) { var f = document.querySelector(focusSel); if (f) f.focus(); }
+    }
+    /* After a time is chosen, bring "Your appointment" into view above the pinned footer. */
+    function showBox() {
+      if (box.hidden) return;
+      setTimeout(function () {
+        var f = document.querySelector('.step__footer'), limit = (f ? f.getBoundingClientRect().top : innerHeight) - 16;
+        var r = box.getBoundingClientRect(); if (r.bottom <= limit) return;
+        var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollBy({ top: r.bottom - limit, behavior: reduce ? 'auto' : 'smooth' });
+      }, 30);
     }
     function msg(text) {
       var d = document.createElement('div'); d.className = 'picker__msg';
