@@ -9,7 +9,7 @@
 
   var KEY = 'nyc.language';
   var TRANSLATED = ['en', 'es', 'zh', 'ar', 'ur', 'fr', 'pl'];   /* languages the prototype actually has */
-  var NOT_TRANSLATED = ['ru', 'bn', 'ht', 'ko'];                  /* listed, but fall back to English: prototype note */
+  var NOT_TRANSLATED = ['ru', 'bn', 'ht', 'ko', 'it', 'yi'];                  /* listed, but fall back to English: prototype note */
 
   /* The public landing page links here with ?lang=<its language code>. Applied
      once, then removed from the URL so a later Back never overrides a new choice. */
@@ -35,7 +35,7 @@
     function updateNote(v) { if (noteEl) noteEl.hidden = NOT_TRANSLATED.indexOf(v) === -1; }
 
     var combo = window.Combobox.create(comboRoot, {
-      searchable: false,   /* 11 languages: a plain list, no typing, so the phone keyboard never opens over it */
+      searchable: false,   /* 13 languages: a plain list, no typing, so the phone keyboard never opens over it */
       onChange: function (value) {
         trigger.removeAttribute('aria-invalid'); A11y.clearStepError(errorEl);   // Continue is always enabled
         if (trigger) trigger.removeAttribute('aria-invalid');

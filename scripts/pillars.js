@@ -67,9 +67,9 @@ window.Pillars = (function () {
     'financial-help': { label: 'Start your application', url: 'https://staging.nyc-bea.navateam.com/start', partner: 'the Energy Affordability Program', eeapUrl: 'https://nyeeap.com/program' },
     'tax-credits':    { label: 'Start your application', url: 'https://getyourrefund.org/nychealth', partner: 'GetYourRefund' }
   };
-  /* Hospital bills: clients whose preferred language is Urdu, Arabic, French or
-     Polish are connected to a CSS health counselor instead of Dollar For. */
-  var CSS_LANGS = ['ur', 'ar', 'fr', 'pl'];
+  /* Hospital bills: clients whose preferred language is Urdu, Arabic, French,
+     Polish, Italian or Yiddish are connected to a CSS health counselor instead of Dollar For. */
+  var CSS_LANGS = ['ur', 'ar', 'fr', 'pl', 'it', 'yi'];
   function usesCss() {
     var l = ''; try { l = sessionStorage.getItem('nyc.language') || ''; } catch (e) {}
     return CSS_LANGS.indexOf(l) !== -1;

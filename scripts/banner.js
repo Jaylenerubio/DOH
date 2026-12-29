@@ -39,7 +39,7 @@
   var CLOSE = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 13.4L7.10005 18.3C6.91672 18.4833 6.68338 18.575 6.40005 18.575C6.11672 18.575 5.88338 18.4833 5.70005 18.3C5.51672 18.1167 5.42505 17.8833 5.42505 17.6C5.42505 17.3167 5.51672 17.0833 5.70005 16.9L10.6 12L5.70005 7.09999C5.51672 6.91665 5.42505 6.68332 5.42505 6.39999C5.42505 6.11665 5.51672 5.88332 5.70005 5.69999C5.88338 5.51665 6.11672 5.42499 6.40005 5.42499C6.68338 5.42499 6.91672 5.51665 7.10005 5.69999L12 10.6L16.9 5.69999C17.0834 5.51665 17.3167 5.42499 17.6 5.42499C17.8834 5.42499 18.1167 5.51665 18.3 5.69999C18.4834 5.88332 18.575 6.11665 18.575 6.39999C18.575 6.68332 18.4834 6.91665 18.3 7.09999L13.4 12L18.3 16.9C18.4834 17.0833 18.575 17.3167 18.575 17.6C18.575 17.8833 18.4834 18.1167 18.3 18.3C18.1167 18.4833 17.8834 18.575 17.6 18.575C17.3167 18.575 17.0834 18.4833 16.9 18.3L12 13.4Z" fill="currentColor"/></svg>';
   var CHECK = '<svg viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="m378-332 363-363q9-9 21.5-9t21.5 9q9 9 9 21.5t-9 21.5L399-267q-9 9-21 9t-21-9L175-449q-9-9-8.5-21.5T176-492q9-9 21.5-9t21.5 9l159 160Z"/></svg>';
   /* code, native name, English name */
-  var LANGS = [['en','English',''],['es','Español','Spanish'],['zh','繁體中文','Chinese (Traditional)'],['ru','Русский','Russian'],['bn','বাংলা','Bengali'],['ht','Kreyòl Ayisyen','Haitian Creole'],['ko','한국어','Korean'],['ar','العربية','Arabic'],['ur','اردو','Urdu'],['fr','Français','French'],['pl','Polski','Polish']];
+  var LANGS = [['en','English',''],['es','Español','Spanish'],['zh','繁體中文','Chinese (Traditional)'],['ru','Русский','Russian'],['bn','বাংলা','Bengali'],['ht','Kreyòl Ayisyen','Haitian Creole'],['ko','한국어','Korean'],['ar','العربية','Arabic'],['ur','اردو','Urdu'],['fr','Français','French'],['pl','Polski','Polish'],['it','Italiano','Italian'],['yi','ייִדיש','Yiddish']];
 
   function get(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
   /* Translations (scripts/i18n.js) where loaded; English otherwise. */
@@ -99,7 +99,7 @@
       var rows = LANGS.map(function (l) {
         var sel = l[0] === cur;
         return '<button class="site-panel__lang' + (sel ? ' is-selected' : '') + '" type="button" role="option" aria-selected="' + sel + '" data-lang="' + l[0] + '">' +
-          '<span class="site-panel__lang-name"><span lang="' + l[0] + '"' + (l[0] === 'ar' || l[0] === 'ur' ? ' dir="rtl"' : '') + '>' + l[1] + '</span>' + (l[2] ? '<span class="site-panel__dot" aria-hidden="true"></span><span class="site-panel__lang-en">' + l[2] + '</span>' : '') + '</span>' +
+          '<span class="site-panel__lang-name"><span lang="' + l[0] + '"' + (l[0] === 'ar' || l[0] === 'ur' || l[0] === 'yi' ? ' dir="rtl"' : '') + '>' + l[1] + '</span>' + (l[2] ? '<span class="site-panel__dot" aria-hidden="true"></span><span class="site-panel__lang-en">' + l[2] + '</span>' : '') + '</span>' +
           (sel ? '<span class="site-panel__check">' + CHECK + '<span class="sr-only">' + T('current', ' (current)') + '</span></span>' : '') + '</button>';
       }).join('');
       langPanel.innerHTML = '<div class="site-panel__inner" role="listbox" aria-label="' + T('language', 'Language') + '">' + rows + '</div>';
