@@ -1,8 +1,9 @@
 /* =========================================================================
    DEMO SITE ONLY. Not part of the product.
    A thin bar on every page that says this is the demo site and offers
-   "Skip to dashboard": it loads a sample client (Ana Lopez, Hospital bills
-   already sent) and opens the dashboard, so QA doesn't have to go through
+   "Skip to dashboard": it loads a sample client (Ana Lopez, Tenant support
+   already sent, so the hand-off shows; every other program, Hospital bills
+   included, is open to go through) and opens the dashboard, so QA doesn't have to go through
    onboarding every time. All data is fake and lives in this tab only.
    ========================================================================= */
 (function () {
@@ -13,11 +14,10 @@
     try { sessionStorage.clear(); } catch (e) {}
     set('nyc.channel', 'self'); set('nyc.language', 'en'); set('nyc.contact', ANA); set('nyc.contactMethod', 'text');
     set('nyc.recordId', 'NYC-2026-104877');
-    set('nyc.programs', ['hospital-bills', 'financial-help']);
-    set('nyc.completed', ['hospital-bills']);
-    set('nyc.completed.hospital-bills', new Date(Date.now() - 3 * 864e5).toISOString());
-    set('nyc.df', { hospital: 'NYC Health + Hospitals/Bellevue', billMonth: 'August', billYear: '2026', amount: '3,240', household: '3', state: 'New York', city: 'New York' });
-    set('nyc.df.pin', '2109');
+    set('nyc.programs', ['anti-eviction']);
+    set('nyc.completed', ['anti-eviction']);
+    set('nyc.completed.anti-eviction', new Date(Date.now() - 3 * 864e5).toISOString());
+    set('nyc.tsu', ['notice']);
   }
   var CSS = '.demo-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;padding:6px 16px;background:#191919;color:#fff;font:400 14px/20px "Public Sans",system-ui,sans-serif}' +
     '.demo-bar__label{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}' +
