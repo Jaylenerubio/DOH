@@ -81,3 +81,20 @@
 .cal-add__item { display: flex; align-items: center; min-height: 48px; padding: 0 var(--space-2); border-radius: 8px; font-family: var(--type-body-family); font-size: var(--type-body-size); color: var(--color-text); text-decoration: none; }
 @media (hover: hover) { .cal-add__item:hover { background: var(--color-neutral-100); } }
 .cal-add__item:focus-visible { outline: var(--focus-ring); outline-offset: -2px; }
+
+/* Add to calendar: white pill with no edge inside the card (Figma). */
+.cal-add__btn.btn--outline { background: var(--color-bg); border-color: transparent; box-shadow: none; border-radius: 999px; }
+.appt-card__list { gap: 10px; }
+
+/* Tablet and up (Figma "OHIS TABLET", 834px): a narrow reading column, not the full 820px column. */
+@media (min-width: 768px) {
+  .hi-next .step__title { max-width: 442px; }
+  .hi-next .step__title .hi-next__subtitle { margin-top: var(--space-2); }
+  .hi-next .step__text { max-width: 372px; }
+  .hi-next .step__text + .appt-card, .hi-next .appt-card { max-width: 491px; margin-top: var(--space-4); box-sizing: border-box; }
+  .appt-card__rule { max-width: 322px; }
+  .hi-next__resched { max-width: 370px; }
+  .hi-next .hi-next__rule { max-width: 370px; }
+  .hi-next__pcp { margin-top: 9px; }
+  .hi-next__pcp-link { max-width: 370px; margin-top: var(--space-1); }
+}
