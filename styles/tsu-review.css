@@ -43,8 +43,8 @@
 .tsu-view-item__check { display: none !important; }
 .tsu-view-item__check--legacy {
   flex: 0 0 auto;
-  width: 24px;
-  height: 24px;
+  width: 1.5rem;
+  height: 1.5rem;
   border-radius: 50%;
   background: var(--color-success-light);
   color: var(--color-success-dark);
@@ -57,7 +57,7 @@
   font-family: var(--type-body-family);
   font-weight: var(--type-body-weight);
   font-size: var(--type-body-size);
-  line-height: 24px;                           /* align with the check */
+  line-height: 1.5rem;                           /* align with the check */
   color: var(--color-text);
 }
 /* Single full-width action ("Back to dashboard") in view mode. */

@@ -26,7 +26,7 @@
   color: var(--color-text);
 }
 .df-stepper__btn {
-  font-size: 24px;
+  font-size: 1.5rem;
   cursor: pointer;
   transition: background-color 120ms var(--ease-out);
 }

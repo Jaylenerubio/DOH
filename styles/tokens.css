@@ -15,21 +15,21 @@
   /* Mobile/Display/Title — Home hero, dashboard, bottom-sheet titles */
   --type-display-title-family: var(--font-body);
   --type-display-title-weight: 400;
-  --type-display-title-size: 38px;
+  --type-display-title-size: 2.375rem;
   --type-display-title-line-height: 120%;
   --type-display-title-letter-spacing: -1%;
 
   /* Mobile/H1 — interface page titles */
   --type-h1-family: var(--font-body);
   --type-h1-weight: 400;
-  --type-h1-size: 32px;
+  --type-h1-size: 2rem;
   --type-h1-line-height: 114%;
   --type-h1-letter-spacing: -2%;
 
   /* Mobile/Card/Title — Home ticker-tape card titles */
   --type-card-family: var(--font-body);
   --type-card-weight: 400;             /* section & card titles: 20/400 */
-  --type-card-size: 20px;
+  --type-card-size: 1.25rem;
   --type-card-line-height: 140%;
   --type-card-letter-spacing: 0%;
 
@@ -37,19 +37,19 @@
      Text inside a component (card, dropdown, input, etc.) uses ui-16. */
   --type-body-family: var(--font-body);
   --type-body-weight: 400;
-  --type-body-size: 18px;
+  --type-body-size: 1.125rem;
   --type-body-line-height: 150%;
 
   /* Mobile/Interface/16/Regular — component labels & in-component text */
   --type-ui-16-family: var(--font-body);
   --type-ui-16-weight: 400;
-  --type-ui-16-size: 16px;
+  --type-ui-16-size: 1rem;
   --type-ui-16-line-height: 150%;
 
   /* Mobile/Interface/14/Regular — in-progress chip labels, eyebrow text */
   --type-ui-14-family: var(--font-body);
   --type-ui-14-weight: 400;
-  --type-ui-14-size: 14px;
+  --type-ui-14-size: 0.875rem;
   --type-ui-14-line-height: 160%;
 
   /* Mobile/Interface/Button Label — Back and Continue/Check eligibility
@@ -58,7 +58,7 @@
      for read-more / show-less). Revisit when the spec is available. */
   --type-button-family: var(--font-body);
   --type-button-weight: 600;
-  --type-button-size: 18px;
+  --type-button-size: 1.125rem;
   --type-button-line-height: 150%;
   --type-button-weight-regular: 400; /* read more / show less variant */
 

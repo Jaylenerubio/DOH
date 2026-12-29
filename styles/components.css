@@ -118,7 +118,7 @@ body {
   gap: 6px;
   padding: 8px var(--nav-gutter);        /* band is 40px tall, same as the HART landing page */
   font-size: var(--type-ui-14-size);
-  line-height: 21px;
+  line-height: 1.3125rem;
   color: var(--color-text);
 }
 .top-banner__caret { flex: 0 0 auto; transition: transform 160ms var(--ease-out); }
@@ -538,8 +538,8 @@ body {
 .choice-card::before {
   content: "";
   flex: 0 0 auto;
-  width: 24px;
-  height: 24px;
+  width: 1.5rem;                                /* scales with text size */
+  height: 1.5rem;
   margin-inline-end: var(--space-1);
   background-color: var(--color-control-edge);   /* #8A8A8A */
   margin-block-start: 1.5px;                    /* centres the 24px icon on the first 27px line when a label wraps */
@@ -684,8 +684,8 @@ body {
   position: absolute;
   top: 0;
   left: 0;
-  width: 24px;
-  height: 24px;
+  width: 1.5rem;
+  height: 1.5rem;
   margin: 0;
   opacity: 0;
   cursor: pointer;
@@ -693,8 +693,8 @@ body {
 .checkbox__box {
   position: relative;
   flex: 0 0 auto;
-  width: 24px;
-  height: 24px;
+  width: 1.5rem;
+  height: 1.5rem;
 }
 /* Material Symbols Rounded check_box_outline_blank / check_box (24px grid), drawn as a mask
    so the colour comes from a token, same technique as the radio. */
@@ -824,7 +824,7 @@ body {
   color: var(--color-error-dark);
   font-family: var(--type-ui-16-family);
   font-weight: 400;
-  font-size: 15px;
+  font-size: 0.9375rem;
   line-height: 1.4;
 }
 .step-error { margin-top: 12px; outline: none; }
@@ -1627,7 +1627,7 @@ body {
   color: #ffffff;
   font-family: var(--font-body);
   font-weight: 600;
-  font-size: 22px;
+  font-size: 1.375rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   text-align: center;
@@ -1736,8 +1736,8 @@ body {
 }
 .checklist__marker {
   flex: 0 0 auto;
-  width: 24px;
-  height: 24px;
+  width: 1.5rem;
+  height: 1.5rem;
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -1755,7 +1755,7 @@ body {
 .checklist__label {
   font-family: var(--type-ui-16-family);
   font-size: var(--type-ui-16-size);
-  line-height: 24px;          /* align with the 24px marker */
+  line-height: 1.5rem;          /* align with the 24px marker */
   color: var(--color-text);
 }
 .checklist__step.is-pending .checklist__label { color: var(--color-text-secondary); }
@@ -1995,8 +1995,8 @@ a.featured-row { text-decoration: none; color: inherit; }
   background: var(--color-pillar-card);
   border-radius: 24px;
   font-family: var(--type-ui-16-family);
-  font-size: 18px;
-  line-height: 27px;
+  font-size: 1.125rem;
+  line-height: 1.6875rem;
   color: var(--color-text);
 }
 .consent-note p { margin: 0; }
@@ -2054,17 +2054,17 @@ a.featured-row { text-decoration: none; color: inherit; }
 .site-nav.is-self .site-nav__translate {
   flex-direction: row-reverse;             /* icon, then label */
   border: 0; padding: 0 8px; gap: 6px; border-radius: 8px;
-  font-family: var(--type-button-family); font-weight: 600; font-size: 18px; line-height: 1;
+  font-family: var(--type-button-family); font-weight: 600; font-size: 1.125rem; line-height: 1;
 }
-.site-nav.is-self .site-nav__translate-label { font-family: var(--type-button-family); font-weight: 600; font-size: 18px; }
+.site-nav.is-self .site-nav__translate-label { font-family: var(--type-button-family); font-weight: 600; font-size: 1.125rem; }
 .site-nav__links { display: none; align-items: center; gap: 4px; }
-.site-nav__link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; border-radius: 8px; font-family: var(--type-button-family); font-weight: 600; font-size: 18px; color: var(--color-text); text-decoration: none; }
+.site-nav__link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; border-radius: 8px; font-family: var(--type-button-family); font-weight: 600; font-size: 1.125rem; color: var(--color-text); text-decoration: none; }
 .site-nav__link:hover { background: var(--color-neutral-100); }
 .site-nav__link:focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-ring-offset); }
 .site-nav__menu {
   display: inline-flex; align-items: center; gap: 6px;
   min-height: 44px; padding: 0 8px; border: 0; background: none; border-radius: 8px;
-  font-family: var(--type-button-family); font-weight: 600; font-size: 18px; line-height: 1;
+  font-family: var(--type-button-family); font-weight: 600; font-size: 1.125rem; line-height: 1;
   color: var(--color-text); cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
 }
 .site-nav__menu:hover { background: var(--color-neutral-100); }
@@ -2111,7 +2111,7 @@ body.menu-open { position: fixed; left: 0; right: 0; width: 100%; }
 .site-panel__inner { display: flex; flex-direction: column; padding: 24px var(--page-margin-x) 40px; min-height: 100%; }
 .site-panel__item {
   display: flex; align-items: center; min-height: 64px;
-  font-family: var(--type-body-family); font-weight: 400; font-size: 32px; line-height: 1.2;
+  font-family: var(--type-body-family); font-weight: 400; font-size: 2rem; line-height: 1.2;
   color: var(--color-text); text-decoration: none; border-radius: 8px;
 }
 .site-panel__item:hover { text-decoration: underline; }
@@ -2120,7 +2120,7 @@ body.menu-open { position: fixed; left: 0; right: 0; width: 100%; }
 .site-panel__lang {
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
   min-height: 44px; padding: 0 12px; margin: 0 -12px; border: 0; border-radius: 10px; background: none; text-align: start; cursor: pointer;
-  font-family: var(--type-body-family); font-size: 16px; line-height: 1.3; color: var(--color-text);
+  font-family: var(--type-body-family); font-size: 1rem; line-height: 1.3; color: var(--color-text);
 }
 .site-panel__lang:hover { background: var(--color-neutral-100); }
 .site-panel__lang.is-selected { background: rgba(34, 94, 124, 0.10); }
@@ -2147,7 +2147,7 @@ body.menu-open { overflow: hidden; }
 .handoff__back {
   display: inline-flex; align-items: center; gap: 6px;
   min-height: 44px; margin: -10px 0 22px -10px; padding: 0 10px;   /* 32px visual gap to the title; text aligns with it */
-  font-family: var(--type-button-family); font-weight: 600; font-size: 18px; line-height: 1;
+  font-family: var(--type-button-family); font-weight: 600; font-size: 1.125rem; line-height: 1;
   color: var(--color-text); text-decoration: none; border-radius: 8px;
   -webkit-tap-highlight-color: transparent;
 }
@@ -2204,7 +2204,7 @@ bdi { white-space: nowrap; }   /* brand names and addresses stay in one piece in
 .step__body:has(.df-next__subtitle, .hi-next__subtitle) .step__text { color: var(--color-text); }
 
 /* Language step: prototype-only note for languages the prototype doesn't translate */
-.lang-note { margin: 12px 0 0; max-width: 65ch; font-size: 14px; line-height: 20px; color: var(--color-text-secondary); }
+.lang-note { margin: 12px 0 0; max-width: 65ch; font-size: 0.875rem; line-height: 1.25rem; color: var(--color-text-secondary); }
 .lang-note[hidden] { display: none; }
 
 /* The header translate button is baked into every page's markup, but banner.js removes it on every page except the
@@ -2286,3 +2286,15 @@ button, .btn, [role="button"], [role="radio"], [role="checkbox"], [role="option"
 }
 h1, h2, h3, h4, .step__title, .nstep__title, summary { text-wrap: balance; }
 p, li, .step__text, .snap-sec__text, .df-note__body { text-wrap: pretty; }
+
+/* =========================================================================
+   Text enlarged mode (scripts/text-enlarged.js). Rem sizes already grow; these
+   handle wrapping, which growth alone cannot.
+   ========================================================================= */
+:root[data-text-enlarged] body { overflow-wrap: anywhere; }
+:root[data-text-enlarged] .btn { text-align: center; overflow-wrap: break-word; text-wrap: balance; }
+:root[data-text-enlarged] .chip { white-space: normal; line-height: 1.3; }
+:root[data-text-enlarged] :is(.choice-card, .checkbox__label, .field__label, .field__help, .step-error) { overflow-wrap: anywhere; }
+:root[data-text-enlarged] :is(h1, h2, h3) { overflow-wrap: break-word; text-wrap: wrap; hyphens: manual; }
+:root[data-text-enlarged] .contact-row__value { min-width: 0; }
+:root[data-text-enlarged] .copy-field { flex-wrap: wrap; min-width: 0; max-width: 100%; }

@@ -21,7 +21,7 @@
   gap: var(--space-2);                        /* 16px between cards */
   margin-top: var(--space-3);                 /* 24px below the description */
 }
-.choice-list .choice-card { min-height: 56px; padding: var(--space-1) var(--space-2); }   /* 56px, same as the flow's buttons/fields */
+.choice-list .choice-card { min-height: 56px; padding: 13.5px var(--space-2); align-items: flex-start; justify-content: flex-start; text-align: start; }   /* 56px, same as the flow's buttons/fields */
 
 /* "You may not qualify" notice — sits just below the Yes / No cards. Shown when
    "No" is selected: it animates up slightly and fades into place. */
