@@ -2297,3 +2297,5 @@ p, li, .step__text, .snap-sec__text, .df-note__body { text-wrap: pretty; }
 :root[data-text-enlarged] :is(h1, h2, h3) { overflow-wrap: break-word; text-wrap: wrap; hyphens: manual; }
 :root[data-text-enlarged] .contact-row__value { min-width: 0; }
 :root[data-text-enlarged] .copy-field { flex-wrap: wrap; min-width: 0; max-width: 100%; }
+/* An external link's last word and its arrow never split across lines (Dec 29 2026). */
+.ext-link__end { white-space: nowrap; }
