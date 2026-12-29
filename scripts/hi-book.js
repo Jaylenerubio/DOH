@@ -51,7 +51,7 @@
       else if (!open.length) { day = null; slot = null; }
       else if (!cur()) { day = open[0].iso; slot = null; }
       rangeEl.textContent = S.range(days);
-      rangeEl.setAttribute('aria-label', 'Week of ' + S.range(days).replace('\u2013', ' to '));
+      rangeEl.setAttribute('aria-label', 'Week of ' + S.range(days));
       arrows();
 
       /* Days */

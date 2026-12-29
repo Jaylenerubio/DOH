@@ -107,7 +107,7 @@ window.HISched = (function () {
   function anyOpen() { for (var w = 0; w < WEEKS; w++) if (weekHas(w)) return true; return false; }
   function range(days) {
     var a = days[0], b = days[days.length - 1];
-    return a.month === b.month ? a.month + ' ' + a.date + '\u2013' + b.date : a.month + ' ' + a.date + '\u2013' + b.month + ' ' + b.date;
+    return a.month === b.month ? a.month + ' ' + a.date + ' to ' + b.date : a.month + ' ' + a.date + ' to ' + b.month + ' ' + b.date;   /* "to", per the NYC content style guide */
   }
   function hour(h) { var ap = h < 12 ? 'a.m.' : 'p.m.'; var x = h % 12 || 12; return x + ' ' + ap; }
   function span(h) { return hour(h) + ' to ' + hour(h + 1); }
