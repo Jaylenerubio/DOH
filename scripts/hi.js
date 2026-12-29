@@ -4,7 +4,8 @@
    have?". The progress bar follows the path the answers set (HIFlow). */
 (function () {
   'use strict';
-  function page() { var p = location.pathname.split('/').pop(); return p || 'hi.html'; }
+  /* Vercel serves clean URLs (/hi, not /hi.html): normalise to the file name. */
+  function page() { var p = (location.pathname.split('/').pop() || 'hi').replace(/\.html$/, ''); return p + '.html'; }
   function init() {
     var store = window.HIStore, flow = window.HIFlow, here = page();
     var groups = Array.prototype.slice.call(document.querySelectorAll('.qgroup'));

@@ -50,7 +50,7 @@
   function apply() {
     var nav = document.querySelector('.site-nav'); if (!nav) return;
 
-    var pg = (location.pathname.split('/').pop() || 'index.html');
+    var pg = (location.pathname.split('/').pop() || 'index').replace(/\.html$/, '') + '.html';   /* clean URLs on Vercel */
     if (pg !== 'home.html' && pg !== 'index.html') { var lb = nav.querySelector('.site-nav__translate'); if (lb) lb.remove(); }   /* language: landing page + My profile only */
     if (get('nyc.channel') !== 'self') return;
     nav.classList.add('is-self');
