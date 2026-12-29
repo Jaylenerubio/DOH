@@ -1,6 +1,5 @@
-/* Tax credits — screener. "Have you filed taxes in the last 3 years?" first;
-   No / Not sure reveal the income and children questions. Answers persist to
-   EITCStore; Continue → claimed (filed every year) or review. */
+/* Health insurance — screener (step 1 of 3). Three required single-select
+   groups; answers persist to HIStore; Continue → review. */
 (function () {
   'use strict';
   function init() {
@@ -24,13 +23,9 @@
       });
     });
 
-    /* The income and children questions appear only after "No, I missed at least one
-       year" or "I'm not sure" (Dec 29 2026). Before an answer, and after "Yes, I filed
-       every year", only the first question shows. */
+    /* "Yes, I filed every year" skips the income and children questions. */
     function sync() {
-      var f0 = store.get('filed'), was = groups.some(function (g) { return g.getAttribute('data-field') === 'income' && !g.hidden; });
-      var skip = !(f0 === 'missed' || f0 === 'unsure');
-      if (!skip && !was && window.A11y && A11y.announce && document.readyState === 'complete') A11y.announce('More questions below.');
+      var skip = store.get('filed') === 'every';
       groups.forEach(function (g) {
         var f = g.getAttribute('data-field');
         if (f === 'income' || f === 'children') g.hidden = skip;

@@ -788,9 +788,10 @@ body {
    browser's own bottom toolbar, instead of sitting at the end of a long page where the toolbar
    can cover it. It is sticky (in flow), so it never hides the last lines of the page, and
    scroll-padding keeps a focused field from landing underneath it. */
-/* Portfolio build: sticky at every width, so the actions stay in view on tablet and desktop too. */
-.step__footer, .lang-page__footer { position: sticky; bottom: 0; z-index: 20; }
-html { scroll-padding-bottom: 120px; }
+@media (max-width: 767px) {
+  .step__footer, .lang-page__footer { position: sticky; bottom: 0; z-index: 20; }
+  html { scroll-padding-bottom: 120px; }
+}
 .step__actions {
   display: flex;
   gap: var(--space-1);                    /* 8px between Back and Continue */
@@ -2297,5 +2298,3 @@ p, li, .step__text, .snap-sec__text, .df-note__body { text-wrap: pretty; }
 :root[data-text-enlarged] :is(h1, h2, h3) { overflow-wrap: break-word; text-wrap: wrap; hyphens: manual; }
 :root[data-text-enlarged] .contact-row__value { min-width: 0; }
 :root[data-text-enlarged] .copy-field { flex-wrap: wrap; min-width: 0; max-width: 100%; }
-/* An external link's last word and its arrow never split across lines (Dec 29 2026). */
-.ext-link__end { white-space: nowrap; }
