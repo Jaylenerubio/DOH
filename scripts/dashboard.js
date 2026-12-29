@@ -30,7 +30,7 @@
     /* v1.5: booked → "…will call you at <phone>."; no appointment → "…within 3 business days, often sooner." */
     'medicaid': function () { return 'An NYC Health enrollment counselor will call you at ' + (window.HIFlow ? HIFlow.phone() : 'your phone number') + (hiBooked() ? '.' : ' within 3 business days, often sooner.'); },
     'financial-help': function () { return 'Open your application with the Benefits Enrollment Assistant.'; },
-    'anti-eviction': function () { return 'A tenant specialist will reach out within 3 business days.'; },
+    'anti-eviction': function () { return 'Call the Mayor\u2019s Tenant Support Unit to speak with a tenant specialist.'; },
     'snap': function () { return 'Check your text messages for next steps.'; }
   };
   var NOMATCH = {
