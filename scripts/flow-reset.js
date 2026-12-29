@@ -7,7 +7,7 @@
 (function () {
   'use strict';
   var KEY = { 'dollarfor': 'hospital-bills', 'df-bill': 'hospital-bills', 'df-review': 'hospital-bills', 'df-self': 'hospital-bills',
-              'hi': 'medicaid', 'hi-review': 'medicaid',
+              'hi': 'medicaid', 'hi-access': 'medicaid', 'hi-review': 'medicaid', 'hi-book': 'medicaid', 'hi-time': 'medicaid',
               'tsu': 'anti-eviction', 'tsu-review': 'anti-eviction',
               'eap': 'financial-help', 'eap-review': 'financial-help',
               'eitc': 'tax-credits', 'eitc-review': 'tax-credits',

@@ -51,3 +51,33 @@
 .hi-next__text { color: var(--color-text-secondary); }
 .hi-next__text strong { font-weight: 600; }
 .hi-next__phones { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; margin-top: var(--space-3); }
+
+/* v1.5 hand-offs ("We'll be in touch" / "Your phone appointment is confirmed"). */
+.hi-next__pcp { margin: var(--space-3) 0 0; font-family: var(--type-body-family); font-size: var(--type-body-size); line-height: var(--type-body-line-height); color: var(--color-text); }
+.hi-next__pcp-link { margin: var(--space-1) 0 0; font-family: var(--type-body-family); font-size: var(--type-body-size); line-height: var(--type-body-line-height); }
+.hi-next__resched { margin-top: var(--space-4); }
+.hi-next__resched .contact-row__label { margin: 0; }
+
+/* Appointment details card */
+.appt-card {
+  margin-top: var(--space-3);
+  padding: var(--space-3);
+  border-radius: 24px;
+  background: var(--color-pillar-card, #F8F6F2);
+}
+.appt-card__title { margin: 0; font-family: var(--type-card-family); font-weight: var(--type-card-weight); font-size: var(--type-card-size); line-height: var(--type-card-line-height); color: var(--color-text); }
+.appt-card__rule { height: 1px; margin: var(--space-2) 0; border: 0; background: var(--color-neutral-300); }
+.appt-card__list { margin: 0; display: flex; flex-direction: column; gap: var(--space-1); font-family: var(--type-body-family); font-size: var(--type-body-size); line-height: var(--type-body-line-height); color: var(--color-text); }
+.appt-card__list div { display: flex; flex-wrap: wrap; column-gap: 0.4em; }
+.appt-card__list dt { font-weight: 600; }
+.appt-card__list dd { margin: 0; }
+
+/* Add to calendar: one button, then a short menu of calendar apps. */
+.cal-add { margin-top: var(--space-3); }
+.cal-add__btn { width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-1); }
+.cal-add__btn svg { width: 22px; height: 22px; flex: 0 0 auto; }
+.cal-add__menu { list-style: none; margin: var(--space-1) 0 0; padding: var(--space-1); border: 1px solid var(--color-neutral-300); border-radius: var(--radius-frame); background: var(--color-bg); }
+.cal-add__menu[hidden] { display: none; }
+.cal-add__item { display: flex; align-items: center; min-height: 48px; padding: 0 var(--space-2); border-radius: 8px; font-family: var(--type-body-family); font-size: var(--type-body-size); color: var(--color-text); text-decoration: none; }
+@media (hover: hover) { .cal-add__item:hover { background: var(--color-neutral-100); } }
+.cal-add__item:focus-visible { outline: var(--focus-ring); outline-offset: -2px; }

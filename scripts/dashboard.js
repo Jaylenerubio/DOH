@@ -27,7 +27,8 @@
   /* Referral-sent text after "We shared your info on <date>." */
   var SENT   = {
     'hospital-bills': function () { return Pillars.usesCss() ? 'A Community Service Society health counselor will call you within 2 business days.' : 'You\u2019ll need PIN ' + pin() + ' to open your application.'; },
-    'medicaid': function () { return 'A NYC Health Department counselor will call you within 3 business days.'; },
+    /* v1.5: booked → "…will call you at <phone>."; no appointment → "…within 3 business days, often sooner." */
+    'medicaid': function () { return 'An NYC Health enrollment counselor will call you at ' + (window.HIFlow ? HIFlow.phone() : 'your phone number') + (hiBooked() ? '.' : ' within 3 business days, often sooner.'); },
     'financial-help': function () { return 'Open your application with the Benefits Enrollment Assistant.'; },
     'anti-eviction': function () { return 'A tenant specialist will reach out within 3 business days.'; },
     'snap': function () { return 'Check your text messages for next steps.'; }
@@ -40,6 +41,7 @@
     'snap': 'We did not send your info to NYC Health partner Frontdoor Benefits. Call 311 for more information about food assistance.'
   };
 
+  function hiBooked() { try { var o = JSON.parse(sessionStorage.getItem('nyc.hi') || '{}'); return !!(o.appt && o.appt.date); } catch (e) { return false; } }
   function raw(k) { try { return sessionStorage.getItem(k) || ''; } catch (e) { return ''; } }
   function fmtLong(iso) { var d = iso ? new Date(iso) : new Date(); if (isNaN(d.getTime())) d = new Date(); if (window.I18n && I18n.lang() !== 'en') return I18n.date(d); return d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }); }
   /* Demo PIN for the Dollar For application (real value comes from the partner). */
@@ -68,7 +70,7 @@
   function card(key) {
     var st = stateFor(key), c = el('article', 'app-card');
     c.setAttribute('data-key', key); c.setAttribute('data-state', st);
-    var html = '', details = (key === 'hospital-bills' && Pillars.usesCss() ? 'df-css.html' : key === 'tax-credits' ? eitcPage() : NEXT[key]) + '?from=dashboard';
+    var html = '', details = (key === 'hospital-bills' && Pillars.usesCss() ? 'df-css.html' : key === 'tax-credits' ? eitcPage() : key === 'medicaid' && hiBooked() ? 'hi-booked.html' : NEXT[key]) + '?from=dashboard';
     if (st === 'none') {
       html = head(key) + '<p class="app-card__desc">' + DESC[key] + '</p>' +
         '<div class="app-card__cta"><a class="btn btn--outline" href="' + ENTRY[key] + '">Get started</a></div>';
@@ -117,7 +119,7 @@
     var fs = document.getElementById('featuredSection'); if (fs) fs.hidden = true;
     if (!stack.__wired) {
       stack.__wired = true;
-      stack.addEventListener('click', function (e) { var a = e.target.closest('[data-apply]'); if (a) Pillars.markApplied(a.getAttribute('data-apply')); });
+      stack.addEventListener('click', function (e) { var a = e.target.closest('[data-apply]'); if (a && Pillars.markApplied) Pillars.markApplied(a.getAttribute('data-apply')); });
     }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();

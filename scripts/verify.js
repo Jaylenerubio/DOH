@@ -51,6 +51,8 @@
     };
     render();
     if (sendFails()) { A11y.stepError(err, 'Code didn\u2019t send. Check your number or try again.'); resend.hidden = false; wait.hidden = true; } else startCooldown();
+    /* Portfolio demo (?demo=expired): the code was sent more than 5 minutes ago. */
+    if (/[?&]demo=expired/.test(location.search)) sentAt = Date.now() - EXPIRES - 1000;
     alt.addEventListener('click', function () { via = via === 'text' ? 'email' : 'text'; render(); sent(); });
     code.focus();
     code.addEventListener('input', function () { code.value = code.value.replace(/\D/g, '').slice(0, 6); A11y.clearStepError(err); });

@@ -1,0 +1,137 @@
+/* Health insurance — Book a phone appointment. Design system: Appointment
+   picker (Components). Days and times are radio groups with a radio
+   indicator; the chosen one gets the selected-card look (accent fill + 2px
+   accent edge). Depends on tokens.css, components.css, hi.css. */
+
+.picker {
+  margin-top: var(--space-3);
+  padding: var(--space-3) var(--space-2);
+  border: 1px solid var(--color-neutral-300);
+  border-radius: 24px;
+  background: var(--color-bg);
+}
+.picker__week { display: flex; align-items: center; gap: var(--space-2); }
+.picker__range {
+  flex: 1 1 auto;
+  margin: 0;
+  text-align: center;
+  font-family: var(--type-card-family);
+  font-weight: var(--type-card-weight);
+  font-size: var(--type-card-size);
+  line-height: var(--type-card-line-height);
+  color: var(--color-text);
+}
+.picker__arrow {
+  flex: 0 0 auto;
+  display: grid; place-items: center;
+  width: 44px; height: 44px; padding: 0;
+  border: 1px solid var(--color-neutral-300);
+  border-radius: 50%;
+  background: var(--color-bg);
+  color: var(--color-text);
+  cursor: pointer;
+}
+.picker__arrow svg { width: 24px; height: 24px; }
+.picker__arrow[aria-disabled="true"] { border-color: transparent; background: var(--color-neutral-100); color: var(--color-text-disabled); cursor: default; }
+@media (hover: hover) { .picker__arrow:not([aria-disabled="true"]):hover { background: var(--color-neutral-100); } }
+.picker__arrow:focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-ring-offset); }
+
+/* Days: five across. Radio indicator on top, then weekday and date. */
+.picker__days { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-1); margin-top: var(--space-3); }
+.picker__day {
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  min-width: 0;
+  padding: var(--space-1) 2px;
+  border: 1px solid var(--color-control-edge);
+  border-radius: var(--radius-frame);
+  background: var(--color-bg);
+  font: inherit;
+  color: var(--color-text);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.picker__day::before {
+  content: "";
+  width: 1.25rem; height: 1.25rem; margin-bottom: 2px;
+  background-color: var(--color-control-edge);
+  -webkit-mask: var(--icon-radio-off) center / contain no-repeat;
+          mask: var(--icon-radio-off) center / contain no-repeat;
+}
+.picker__day-week { font-family: var(--type-ui-16-family); font-size: var(--type-ui-16-size); line-height: var(--type-ui-16-line-height); color: var(--color-text-secondary); }
+.picker__day-date { font-family: var(--type-body-family); font-size: var(--type-body-size); line-height: var(--type-body-line-height); }
+.picker__day[aria-checked="true"] {
+  border-color: var(--color-accent);
+  box-shadow: inset 0 0 0 1px var(--color-accent);
+  background: var(--color-accent-fill);
+}
+.picker__day[aria-checked="true"]::before {
+  background-color: var(--color-accent);
+  -webkit-mask-image: var(--icon-radio-on);
+          mask-image: var(--icon-radio-on);
+}
+/* A fully booked week: days greyed, not choosable. */
+.picker__day[aria-disabled="true"] { border-color: transparent; background: var(--color-neutral-100); cursor: default; }
+.picker__day[aria-disabled="true"]::before { display: none; }
+.picker__day[aria-disabled="true"] :is(.picker__day-week, .picker__day-date) { color: var(--color-text-disabled); }
+.picker__day:focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-ring-offset); }
+
+.picker__body:not(:empty) { margin-top: var(--space-3); }
+.picker__label {
+  margin: 0 0 var(--space-2);
+  font-family: var(--type-ui-16-family); font-size: var(--type-ui-16-size); line-height: var(--type-ui-16-line-height);
+  color: var(--color-text-secondary);
+}
+.picker__label:focus { outline: none; }
+/* Times: two across, choice cards (radio + label, left-aligned). */
+.picker__times { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.picker__times .choice-card.picker__slot { min-height: 56px; padding: 13.5px var(--space-2); justify-content: flex-start; text-align: start; }
+
+/* No-times messages: event-busy icon + text, with an inline action. */
+.picker__msg { display: flex; align-items: flex-start; gap: var(--space-1); }
+.picker__msg-icon { flex: 0 0 auto; width: 24px; height: 24px; margin-top: 1.5px; color: var(--color-text); }
+.picker__msg-icon svg { width: 24px; height: 24px; display: block; }
+.picker__msg-text { margin: 0; font-family: var(--type-body-family); font-size: var(--type-body-size); line-height: var(--type-body-line-height); color: var(--color-text); }
+.link-btn {
+  display: inline; min-height: 44px; padding: 0; border: 0; background: none;
+  font: inherit; color: var(--color-link, var(--color-brand));
+  text-decoration: underline; text-underline-offset: 3px;
+  cursor: pointer;
+}
+.link-btn:focus-visible { outline: var(--focus-ring); outline-offset: 2px; border-radius: 2px; }
+
+/* Your appointment */
+.appt-box {
+  display: flex; align-items: flex-start; gap: var(--space-1);
+  margin-top: var(--space-2);
+  padding: var(--space-3);
+  border-radius: 24px;
+  background: var(--color-accent-fill);
+}
+.appt-box[hidden] { display: none; }
+.appt-box__icon svg { width: 24px; height: 24px; display: block; margin-top: 1.5px; }
+.appt-box__label { margin: 0; font-family: var(--type-ui-16-family); font-size: var(--type-ui-16-size); line-height: 1.6875rem; color: var(--color-text); }
+.appt-box__when { margin: 2px 0 0; font-family: var(--type-body-family); font-size: var(--type-body-size); line-height: var(--type-body-line-height); font-weight: 600; color: var(--color-text); }
+
+.hi-book__actions .btn[hidden] { display: none; }
+
+/* Appointment unavailable (native modal dialog: focus stays inside, Esc closes). */
+.dialog {
+  width: min(calc(100vw - 2 * var(--page-margin-x)), 420px);
+  padding: var(--space-3);
+  border: 0;
+  border-radius: 24px;
+  background: var(--color-bg);
+  color: var(--color-text);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
+}
+.dialog::backdrop { background: var(--color-overlay, rgba(0, 0, 0, 0.4)); }
+.dialog__title {
+  margin: 0;
+  font-family: var(--type-h1-family); font-weight: var(--type-h1-weight);
+  font-size: var(--type-h1-size); line-height: var(--type-h1-line-height);
+}
+.dialog__text { margin: var(--space-2) 0 var(--space-3); font-family: var(--type-body-family); font-size: var(--type-body-size); line-height: var(--type-body-line-height); color: var(--color-text-secondary); }
+.dialog__btn { width: 100%; }
+/* Skip and Book now share the row equally (Figma); Skip alone fills it. */
+.hi-book__actions .btn { flex: 1 1 0; }

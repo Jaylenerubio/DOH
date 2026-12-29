@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>Connect with the enrollment team — NYC Health</title>
+<title>We’ll be in touch — NYC Health</title>
 <meta property="og:type" content="website">
-<meta property="og:title" content="Connect with the enrollment team — NYC Health">
+<meta property="og:title" content="We’ll be in touch — NYC Health">
 <meta property="og:description" content="Take care of your health and your everyday bills with the NYC HART Connector.">
 <meta property="og:image" content="https://hart-connector-v2.vercel.app/assets/social/share.png">
 <meta property="og:image:width" content="1200">
@@ -20,9 +20,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles/tokens.css">
 <link rel="stylesheet" href="styles/components.css">
-<link rel="stylesheet" href="styles/df-next.css">
 <link rel="stylesheet" href="styles/hi-next.css">
-<link rel="stylesheet" href="styles/hi-site.css">
 <script src="scripts/i18n-gate.js"></script>
 </head>
 <body>
@@ -67,40 +65,17 @@
     </header>
 
     <main class="step__body" id="main" tabindex="-1">
-      <h1 class="step__title">Connect with an NYC Health enrollment counselor <span class="hi-next__subtitle">What&rsquo;s next</span></h1>
-      <p class="step__text hi-next__text">An NYC Health enrollment counselor will call you within <strong>3 business days (72 hours).</strong></p>
-
-      <div class="site-card">
-        <p class="site-card__name" data-site-name>[Enrollment site name]</p>
-        <p class="site-card__addr" data-site-addr>[Street address]<br>[City], [State] [ZIP code]</p>
-      </div>
+      <h1 class="step__title">We&rsquo;ll be in touch <span class="hi-next__subtitle">What&rsquo;s next</span></h1>
+      <p class="step__text hi-next__text">An NYC Health enrollment counselor will call you at <strong data-phone>your phone number</strong> within 3 business days, often sooner.</p>
 
       <hr class="hi-next__rule">
-
-      <p class="step__text hi-next__text">Save the numbers below in case you don&rsquo;t hear back after 3 days. You can reach <span data-site-name>[ENROLLMENT SITE]</span> <span data-site-hours>Monday to Friday, 9 a.m. to 4 p.m.</span></p>
-      <p class="step__text hi-next__text">If one line is busy, try the next number.</p>
-
-      <div class="hi-next__phones">
-        <span class="copy-field">
-          <span class="copy-field__text" id="sitePhone" data-copy="">(000) 000-0000</span>
-          <a class="copy-field__btn copy-field__call" id="callBtn1" href="tel:" aria-label="Call phone number">Call</a>
-        </span>
-        <span class="copy-field">
-          <span class="copy-field__text" id="sitePhone2" data-copy="">(000) 000-0000</span>
-          <a class="copy-field__btn copy-field__call" id="callBtn2" href="tel:" aria-label="Call second phone number">Call</a>
-        </span>
-      </div>
-
-      <div class="handoff-note">
-        <p class="handoff-note__title">Important note</p>
-        <p class="handoff-note__body">We&rsquo;ll also email you this site information so you can find it later.</p>
-      </div>
+      <p class="hi-next__pcp">Need a primary care doctor?</p>
+      <p class="hi-next__pcp-link"><a class="ext-link" href="https://www.nychealthandhospitals.org/make-an-appointment/" target="_blank" rel="noopener noreferrer">Book a visit through NYC Health + Hospitals<svg class="ext-link__icon" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M700-658 223-181q-9 9-21 9t-21-9q-9-9-9-21t9-21l477-477H394q-13 0-21.5-8.5T364-730q0-13 8.5-21.5T394-760h336q13 0 21.5 8.5T760-730v336q0 13-8.5 21.5T730-364q-13 0-21.5-8.5T700-394v-264Z"/></svg><span class="sr-only"> (opens in new tab)</span></a></p>
     </main>
 
     <footer class="step__footer">
       <div class="hi-next__actions">
-        <button class="btn btn--primary" type="button" id="nextPillarBtn">Continue</button>
-        <button class="btn btn--secondary" type="button" id="recordBtn">Back to dashboard</button>
+        <button class="btn btn--primary" type="button" id="nextPillarBtn">Back to dashboard</button>
       </div>
     </footer>
 
@@ -108,9 +83,9 @@
 
   <script src="scripts/i18n.js"></script>
   <script src="scripts/a11y.js"></script>
-    <script src="scripts/pillars.js"></script>
   <script src="scripts/hi-store.js"></script>
-  <script src="scripts/hi-sites.js"></script>
+  <script src="scripts/pillars.js"></script>
+  <script src="scripts/copy-field.js"></script>
   <script src="scripts/hi-next.js"></script>
   <script src="scripts/handoff-view.js"></script>
   <script src="scripts/banner.js"></script>
@@ -118,5 +93,6 @@
   <script src="scripts/i18n-strings.js"></script>
   <script src="scripts/i18n-dom.js"></script>
   <script src="scripts/text-enlarged.js"></script>
+  <script src="/scripts/portfolio-demo.js"></script>
 </body>
 </html>

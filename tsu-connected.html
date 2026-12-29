@@ -67,8 +67,21 @@
 
     <!-- Scrollable content (no progress bar on this step) -->
     <main class="step__body" id="main" tabindex="-1">
-      <h1 class="step__title">Get connected with the NYC Tenant Support Unit <span class="hi-next__subtitle">What&rsquo;s next</span></h1>
-      <p class="step__text">A tenant helpline specialist will call you within 3 business days (72 hours). The call will come from an unknown number between 9:30 a.m. to 5 p.m., Monday to Friday.</p>
+      <h1 class="step__title">Call the Mayor&rsquo;s Tenant Support Unit <span class="hi-next__subtitle">What&rsquo;s next</span></h1>
+      <p class="step__text">Speak with a tenant specialist about your housing situation.</p>
+
+      <div class="tsu-call">
+        <span class="copy-field">
+          <span class="copy-field__text" id="tsuPhone">000-000-0000</span>
+          <a class="copy-field__btn copy-field__call" href="#" id="tsuCall" aria-label="Call the Tenant Support Unit (number coming soon)">Call</a>
+        </span>
+        <p class="tsu-call__hours">Monday to Friday, 9 a.m. to 5 p.m. (except holidays)</p>
+      </div>
+
+      <div class="tsu-note">
+        <p class="tsu-note__title">Calling after hours?</p>
+        <p class="tsu-note__body">Leave a voicemail with your name and phone number. A specialist will call you back the next business day.</p>
+      </div>
     </main>
 
     <!-- Pinned footer: single action -->
@@ -91,5 +104,6 @@
   <script src="scripts/i18n-strings.js"></script>
   <script src="scripts/i18n-dom.js"></script>
   <script src="scripts/text-enlarged.js"></script>
+  <script src="/scripts/portfolio-demo.js"></script>
 </body>
 </html>

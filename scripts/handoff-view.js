@@ -64,26 +64,17 @@
       step1: function (date) { return 'You started your return on GetYourRefund on ' + date + '.'; },
       finish: 'Finish your return'
     },
-    'medicaid': {
-      referral: function (d, date) {
-        var site = document.querySelector('[data-site-name]'); var name = site ? site.textContent : 'your enrollment site';
-        return 'We asked an enrollment counselor at ' + name + ' to call you ' + (HI_TIME[d.time] || 'during the day') + ' about ' + (HI_NEED[d.need] || 'health insurance') + '. Sent ' + b(date) + '. Expect a call within ' + b('3 business days (72 hours).');
-      },
-      note: 'We\u2019ll also email you this site information so you can find it later.'
-    },
+    /* v1.5: the page itself already says what happens next (appointment, or a call
+       within 3 business days), so the dashboard view keeps it as is. */
+    'medicaid': { keep: true },
     'snap': {
       referral: function (d, date) {
         var what = { apply: 'apply for SNAP', enroll: 'get your SNAP benefits', renew: 'keep your SNAP benefits' }[d.need] || 'with SNAP';
         return 'We shared your information with Frontdoor Benefits on ' + b(date) + ' to help you ' + what + '. They will text you with next steps.';
       }
     },
-    'anti-eviction': {
-      referral: function (d, date) {
-        var arr = Array.isArray(d) ? d : (d.situations || []);
-        var what = arr.length ? ' (' + b(arr.map(function (k) { return TSU[k] || k; }).join('; ')) + ')' : '';
-        return 'We sent your situation' + what + ' to the NYC Tenant Support Unit on ' + b(date) + '. A tenant support specialist will contact you in 2–3 business days.';
-      }
-    }
+    /* Eligible hand-off asks the client to call the Tenant Support Unit: keep the page as is. */
+    'anti-eviction': { keep: true }
   };
   var STORE = { 'hospital-bills': 'nyc.df', 'medicaid': 'nyc.hi', 'anti-eviction': 'nyc.tsu', 'financial-help': 'nyc.eap', 'tax-credits': 'nyc.eitc', 'snap': 'nyc.snap' };
 
@@ -93,7 +84,7 @@
     var key = root.getAttribute('data-handoff'), cfg = CONFIG[key]; if (!cfg) return;
     var P = window.Pillars;
     var d = read(STORE[key]) || {};
-    var applied = P && P.isApplied(key);
+    var applied = !!(P && P.isApplied && P.isApplied(key));
     var submitted = P && P.isSubmitted && P.isSubmitted(key) && cfg.submittedIntro;
     var appliedAt = raw('nyc.applied.' + key), completedAt = raw('nyc.completed.' + key), submittedAt = raw('nyc.submitted.' + key);
 
@@ -111,8 +102,8 @@
     var btn = document.getElementById('nextPillarBtn'), rec = document.getElementById('recordBtn'), footer = root.querySelector('.step__footer');
     if (rec) rec.hidden = true;
 
-    /* Not-eligible pages: back link on top, no footer. */
-    if (root.hasAttribute('data-ineligible')) { if (footer) footer.hidden = true; return; }
+    /* Not-eligible pages, and pages kept as they are: back link on top, no footer. */
+    if (root.hasAttribute('data-ineligible') || cfg.keep) { if (footer) footer.hidden = true; return; }
 
     if (cfg.referral) {
       /* Referral programs: dated sentence, no footer. */

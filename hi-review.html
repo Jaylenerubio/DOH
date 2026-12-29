@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>Review and submit — NYC Health</title>
+<title>Review your information — NYC Health</title>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Review and submit — NYC Health">
 <meta property="og:description" content="Take care of your health and your everyday bills with the NYC HART Connector.">
@@ -66,15 +66,12 @@
     </header>
 
     <div class="step__progress" role="region" aria-label="Progress">
-      <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="2" aria-valuenow="2" aria-label="Step 2 of 2">
-        <span class="progress__seg is-complete"></span>
-        <span class="progress__seg is-complete"></span>
-      </div>
+      <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="4" aria-valuenow="3" aria-label="Step 3 of 4"></div>
     </div>
 
     <main class="step__body" id="main" tabindex="-1">
-      <h1 class="step__title">Review and submit</h1>
-      <p class="step__text">NYC Health will use the information below to help you get health insurance or stay covered. We may also use your information to improve our services.</p>
+      <h1 class="step__title">Review your information</h1>
+      <p class="step__text">NYC Health will use the information below to help you get health insurance or stay covered. An enrollment counselor may contact you to help. We may also use your information to improve our services.</p>
       <p class="step-error" id="stepError" role="alert" hidden></p>
 
       <div class="review-cards">
@@ -85,67 +82,49 @@
           </div>
           <hr class="review-card__rule">
           <div class="review-fields">
-            <div class="review-field">
+            <div class="review-field" data-row="need">
               <label class="review-field__label" for="need">What do you need?</label>
               <select class="field__input review-value" id="need" required>
                 <option value="" disabled selected>&#8212;</option>
-                <option value="enroll">Enroll in health insurance</option>
+                <option value="lost">I lost my Medicaid and want to re-enroll</option>
+                <option value="new">Get new health insurance</option>
                 <option value="renew">Renew current health insurance</option>
                 <option value="info">Information on health insurance only</option>
               </select>
             </div>
-            <div class="review-field">
-              <label class="review-field__label" for="disability">Are you living with a disability?</label>
-              <select class="field__input review-value" id="disability" required>
+            <div class="review-field" data-row="coverage" hidden>
+              <label class="review-field__label" for="coverage">What kind of health insurance do you currently have?</label>
+              <select class="field__input review-value" id="coverage" required>
                 <option value="" disabled selected>&#8212;</option>
-                <option value="yes">Yes</option>
-                <option value="no">No</option>
+                <option value="medicaid">Medicaid</option>
+                <option value="essential">Essential Plan</option>
+                <option value="chp">Child Health Plus</option>
+                <option value="qhp">Qualified Health Plans</option>
+                <option value="medicare">Medicare</option>
+                <option value="emergency">Emergency Medicaid</option>
+                <option value="employer">Employer-sponsored plan</option>
+                <option value="unsure">I&rsquo;m not sure</option>
               </select>
             </div>
-            <div class="review-field">
-              <label class="review-field__label" for="vision">Are you blind or have low vision?</label>
-              <select class="field__input review-value" id="vision" required>
+            <div class="review-field" data-row="access" hidden>
+              <label class="review-field__label" for="access">Do you need any accommodations?</label>
+              <select class="field__input review-value" id="access" required>
                 <option value="" disabled selected>&#8212;</option>
-                <option value="yes">Yes</option>
-                <option value="no">No</option>
-              </select>
-            </div>
-            <div class="review-field">
-              <label class="review-field__label" for="medicare">Do you have Medicare?</label>
-              <select class="field__input review-value" id="medicare" required>
-                <option value="" disabled selected>&#8212;</option>
-                <option value="yes">Yes</option>
-                <option value="no">No</option>
-              </select>
-            </div>
-            <div class="review-field">
-              <label class="review-field__label" for="private">Do you have private health insurance (for example, Qualified Health Plan)?</label>
-              <select class="field__input review-value" id="private" required>
-                <option value="" disabled selected>&#8212;</option>
-                <option value="yes">Yes</option>
-                <option value="no">No</option>
-              </select>
-            </div>
-            <div class="review-field">
-              <label class="review-field__label" for="time">What’s the best time to reach you?</label>
-              <select class="field__input review-value" id="time" required>
-                <option value="" disabled selected>&#8212;</option>
-                <option value="morning">Morning</option>
-                <option value="evening">Evening</option>
-                <option value="anytime">Anytime</option>
+                <option value="blind">I&rsquo;m blind or have low vision</option>
+                <option value="disability">I have another disability</option>
+                <option value="none">No, none of the above</option>
               </select>
             </div>
           </div>
         </section>
       </div>
 
-      <div class="consent-note" id="consentNote"><p>By submitting this page, you agree to receive calls from our enrollment counselors.</p></div>
     </main>
 
     <footer class="step__footer">
       <div class="step__actions">
         <button class="btn btn--secondary btn--back" type="button" id="backBtn">Back</button>
-        <button class="btn btn--primary btn--continue" type="button" id="continueBtn">Submit</button>
+        <button class="btn btn--primary btn--continue" type="button" id="continueBtn">Continue</button>
       </div>
     </footer>
 
@@ -162,5 +141,6 @@
   <script src="scripts/i18n-strings.js"></script>
   <script src="scripts/i18n-dom.js"></script>
   <script src="scripts/text-enlarged.js"></script>
+  <script src="/scripts/portfolio-demo.js"></script>
 </body>
 </html>

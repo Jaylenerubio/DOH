@@ -65,64 +65,35 @@
     </header>
 
     <div class="step__progress" role="region" aria-label="Progress">
-      <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="2" aria-valuenow="1" aria-label="Step 1 of 2">
-        <span class="progress__seg is-complete"></span>
-        <span class="progress__seg"></span>
-      </div>
+      <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="4" aria-valuenow="1" aria-label="Step 1 of 4"></div>
     </div>
 
     <main class="step__body" id="main" tabindex="-1">
-      <h1 class="step__title">NYC Health can help<br>you find the right&nbsp;insurance</h1>
+      <h1 class="step__title">NYC Health can help you with health&nbsp;insurance</h1>
       <p class="step__text">Answer a few questions and schedule a free call with an enrollment counselor.</p>
       <p class="step-error" id="stepError" role="alert" hidden></p>
 
       <fieldset class="qgroup" data-field="need">
         <legend class="qgroup__legend">What do you need?</legend>
-        <div class="qgroup__chips" role="radiogroup">
-          <button class="choice-card" type="button" role="radio" aria-checked="false" data-value="enroll">Enroll in health insurance</button>
+        <div class="qgroup__list" role="radiogroup">
+          <button class="choice-card" type="button" role="radio" aria-checked="false" data-value="lost">I lost my Medicaid and want to re-enroll</button>
+          <button class="choice-card" type="button" role="radio" aria-checked="false" data-value="new">Get new health insurance</button>
           <button class="choice-card" type="button" role="radio" aria-checked="false" data-value="renew">Renew current health insurance</button>
           <button class="choice-card" type="button" role="radio" aria-checked="false" data-value="info">Information on health insurance only</button>
         </div>
       </fieldset>
 
-      <fieldset class="qgroup" data-field="disability">
-        <legend class="qgroup__legend">Are you living with a disability?</legend>
-        <div class="qgroup__row" role="radiogroup">
-          <button class="choice-card" type="button" role="radio" aria-checked="false" data-value="yes">Yes</button>
-          <button class="choice-card" type="button" role="radio" aria-checked="false" data-value="no">No</button>
-        </div>
-      </fieldset>
-
-      <fieldset class="qgroup" data-field="vision">
-        <legend class="qgroup__legend">Are you blind or have low vision?</legend>
-        <div class="qgroup__row" role="radiogroup">
-          <button class="choice-card" type="button" role="radio" aria-checked="false" data-value="yes">Yes</button>
-          <button class="choice-card" type="button" role="radio" aria-checked="false" data-value="no">No</button>
-        </div>
-      </fieldset>
-
-      <fieldset class="qgroup" data-field="medicare">
-        <legend class="qgroup__legend">Do you have Medicare?</legend>
-        <div class="qgroup__row" role="radiogroup">
-          <button class="choice-card" type="button" role="radio" aria-checked="false" data-value="yes">Yes</button>
-          <button class="choice-card" type="button" role="radio" aria-checked="false" data-value="no">No</button>
-        </div>
-      </fieldset>
-
-      <fieldset class="qgroup" data-field="private">
-        <legend class="qgroup__legend">Do you have private health insurance (for example, Qualified Health Plan)?</legend>
-        <div class="qgroup__row" role="radiogroup">
-          <button class="choice-card" type="button" role="radio" aria-checked="false" data-value="yes">Yes</button>
-          <button class="choice-card" type="button" role="radio" aria-checked="false" data-value="no">No</button>
-        </div>
-      </fieldset>
-
-      <fieldset class="qgroup" data-field="time">
-        <legend class="qgroup__legend">What&rsquo;s the best time to reach you?</legend>
-        <div class="qgroup__row" role="radiogroup">
-          <button class="choice-card" type="button" role="radio" aria-checked="false" data-value="morning">Morning</button>
-          <button class="choice-card" type="button" role="radio" aria-checked="false" data-value="evening">Evening</button>
-          <button class="choice-card" type="button" role="radio" aria-checked="false" data-value="anytime">Anytime</button>
+      <fieldset class="qgroup" data-field="coverage" hidden>
+        <legend class="qgroup__legend">What kind of health insurance do you currently have?</legend>
+        <div class="qgroup__list" role="radiogroup">
+          <button class="choice-card" type="button" role="radio" aria-checked="false" data-value="medicaid">Medicaid</button>
+          <button class="choice-card" type="button" role="radio" aria-checked="false" data-value="essential">Essential Plan</button>
+          <button class="choice-card" type="button" role="radio" aria-checked="false" data-value="chp">Child Health Plus</button>
+          <button class="choice-card" type="button" role="radio" aria-checked="false" data-value="qhp">Qualified Health Plans</button>
+          <button class="choice-card" type="button" role="radio" aria-checked="false" data-value="medicare">Medicare</button>
+          <button class="choice-card" type="button" role="radio" aria-checked="false" data-value="emergency">Emergency Medicaid</button>
+          <button class="choice-card" type="button" role="radio" aria-checked="false" data-value="employer">Employer-sponsored plan</button>
+          <button class="choice-card" type="button" role="radio" aria-checked="false" data-value="unsure">I&rsquo;m not sure</button>
         </div>
       </fieldset>
 
@@ -147,5 +118,6 @@
   <script src="scripts/i18n-strings.js"></script>
   <script src="scripts/i18n-dom.js"></script>
   <script src="scripts/text-enlarged.js"></script>
+  <script src="/scripts/portfolio-demo.js"></script>
 </body>
 </html>
